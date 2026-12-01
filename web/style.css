@@ -17,3 +17,14 @@
 .hero-desserts-left{left:-8%}.hero-desserts-right{right:-8%}.hero-desserts-right span{transform:rotate(16deg)}
 .hero-desserts span:nth-child(2){font-size:clamp(31px,7vw,59px)}
 @media(max-width:420px){.hero{min-height:255px;padding:29px 9px}.hero-content{gap:14px}.hero-desserts{width:24%;opacity:.65}.hero-desserts-left{left:-10%}.hero-desserts-right{right:-10%}.hero .hero-main{font-size:clamp(20px,5.6vw,25px)}.hero .hero-cashback{font-size:clamp(17px,4.9vw,22px)}}
+
+/* Photographic dessert decorations replace emoji in the hero */
+.hero-desserts{width:30%;opacity:.95;filter:drop-shadow(0 12px 16px #321a154d)}
+.hero-desserts-left{left:-12%}.hero-desserts-right{right:-12%}
+.hero-desserts .dessert-photo,.hero-desserts .dessert-photo:nth-child(2){display:block;width:clamp(92px,23vw,158px);height:clamp(92px,23vw,158px);flex-shrink:0;border-radius:50%;background-size:cover;background-position:center;border:4px solid #f9e2c9;box-shadow:0 8px 20px #2d170f55;transform:rotate(-12deg)}
+.hero-desserts-right .dessert-photo{transform:rotate(12deg)}
+.dessert-cake{background-image:url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=85')}
+.dessert-pastry{background-image:url('https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=400&q=85')}
+.dessert-cheesecake{background-image:url('https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=400&q=85')}
+.dessert-donut{background-image:url('https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=400&q=85')}
+@media(max-width:420px){.hero-desserts{width:27%;opacity:.84}.hero-desserts-left{left:-15%}.hero-desserts-right{right:-15%}.hero-desserts .dessert-photo,.hero-desserts .dessert-photo:nth-child(2){width:95px;height:95px;border-width:3px}}
