@@ -53,3 +53,42 @@ nav button .ui-icon{width:22px;height:22px;stroke-width:1.9}
 .info-mark .ui-icon{width:43px;height:43px;stroke-width:1.3}
 .pickup-label{display:flex;align-items:center;gap:8px}
 .card h2 .ui-icon,.card p .ui-icon{margin-right:6px}
+
+/* Modern Caramel — warm premium storefront, refined controls and mobile navigation */
+:root{--caramel:#985c3e;--caramel-dark:#603a2a;--caramel-light:#f8ede4;--cream:#fffaf5;--line:#ead9ca;--ink:#442e25}
+body{background:#f6eee7;color:var(--ink)}
+.app{background:var(--cream);box-shadow:0 0 45px #4d2b1b0b}
+header{background:rgba(255,250,245,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #ead9c8;padding:17px 18px;box-shadow:0 5px 16px #6d44200a}
+.brand-group{gap:12px}.brand{display:flex;align-items:center;gap:9px;font-size:19px;letter-spacing:1.8px;color:#5d3628}
+.brand-symbol{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#c88b61,#815038);box-shadow:inset 0 1px 1px #fff5,0 3px 7px #6d3a2730;color:#fff6e8;font:italic 700 22px Georgia,serif;letter-spacing:0}
+.burger{width:43px;height:43px;border-radius:14px;background:linear-gradient(155deg,#fffefa,#f7e8db);border:1px solid #e8cfbd;box-shadow:0 3px 9px #633b2016}
+.burger span{background:#7a4a35;height:2px;width:19px}
+.lang{padding:3px;border-radius:13px;background:#f4e7db;gap:1px}
+.lang button{border:0;border-radius:10px;background:transparent;box-shadow:none;color:#936d59;min-width:35px;padding:9px 7px}
+.lang button.chosen{background:linear-gradient(160deg,#a86d4c,#764631);color:#fff;box-shadow:0 3px 8px #71412d38}
+main{padding:20px 17px 28px}h1{letter-spacing:-.6px}h2{color:#55372a;letter-spacing:-.35px}
+.hero{border-radius:26px;box-shadow:0 15px 32px #74432d2d,inset 0 1px 0 #fff4;border-color:#c5916b;background:radial-gradient(ellipse at 50% 0%,#c58a64 0%,#a66b4b 47%,#6b3c2e 100%)}
+.card{border:1px solid #edddcf;border-radius:20px;background:linear-gradient(165deg,#fff,#fffdfb);box-shadow:0 5px 18px #5934210c;padding:17px}
+.btn{min-height:46px;border-radius:14px;background:linear-gradient(155deg,#b77953 0%,#985b3e 52%,#78432f 100%);border:1px solid #895138;color:#fffaf3;box-shadow:inset 0 1px 0 #ffffff42,0 5px 12px #67371f36;font-size:14px;font-weight:750}
+.btn:hover:not(:disabled){filter:brightness(1.045);box-shadow:inset 0 1px 0 #ffffff55,0 7px 15px #67371f40}
+.btn:disabled{box-shadow:none;filter:saturate(.5)}
+.btn.alt{background:linear-gradient(160deg,#fffdf8,#f1e2d6);color:#714a36;border:1px solid #e2c7b3;box-shadow:inset 0 1px 0 #fff,0 3px 8px #613b1d12}
+.pill{border-radius:15px;min-height:46px;padding:11px 17px;background:linear-gradient(160deg,#fffdf9,#f8ede4);border:1px solid #e3c8b4;color:#704b38;box-shadow:inset 0 1px 0 #fff,0 3px 8px #6c3a2212}
+.pill.active{background:linear-gradient(155deg,#b47750,#7b4a33);color:#fff;border-color:#8e563d}
+.field{border:1px solid #e5d2c2;border-radius:14px;background:#fffdfa;box-shadow:inset 0 1px 3px #7d4a2009;min-height:48px}
+.field:focus{outline:2px solid #bc8965;outline-offset:1px}
+nav{background:rgba(255,252,249,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #ead9c9;box-shadow:0 -7px 22px #603b2712;padding:9px 6px max(13px,env(safe-area-inset-bottom))}
+nav button{min-height:59px;color:#997967;font-size:10px;font-weight:650;gap:5px;border-radius:14px}
+nav button .nav-icon{width:43px;height:35px;border-radius:13px;transition:background .2s,box-shadow .2s}
+nav button.active{color:#75452f}
+nav button.active .nav-icon{background:linear-gradient(150deg,#f4ddcb,#f9e9dd);color:#865037;box-shadow:inset 0 1px 0 #fff9,0 2px 6px #8a573019}
+nav button .ui-icon{width:23px;height:23px;stroke-width:1.85}
+.count{gap:8px}.count button{width:38px;height:38px;border-radius:12px;background:linear-gradient(150deg,#fffdf9,#f4e3d6);border:1px solid #e3c6b0;box-shadow:0 2px 6px #6b412018;color:#7c4b35}
+.drawer-panel{background:#fffaf5;box-shadow:12px 0 35px #30190f3b;padding:24px 18px}
+.drawer-top{font-size:19px;letter-spacing:1.1px}.drawer-top b{display:flex;align-items:center;gap:10px}
+.drawer-link{border-radius:15px;background:linear-gradient(160deg,#fff,#fff9f4);border:1px solid #edddcf;box-shadow:0 3px 10px #633b2010;min-height:58px}
+.drawer-link .ui-icon{color:#8d563c}
+.close-menu{background:#f4e4d7;border:1px solid #ead2c0;border-radius:12px}
+.info-hero{background:linear-gradient(135deg,#fff2e6,#efd1ba);border:1px solid #f0d9c6;box-shadow:0 6px 20px #673d2310}
+@media(max-width:370px){.brand{font-size:16px;gap:6px}.brand-symbol{width:30px;height:30px;font-size:19px}.lang button{min-width:31px;padding:8px 5px}header{padding:14px 11px}.brand-group{gap:8px}}
+@media(prefers-reduced-motion:reduce){button,.drawer-shade,.drawer-panel{transition:none!important}}
