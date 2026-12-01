@@ -4,3 +4,16 @@
 
 /* Centered Caramel cashback hero */
 .hero{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:30px 14px;background:radial-gradient(circle at 50% 0%,#d8a077 0%,#9d6448 50%,#673b2e 100%);border:1px solid #e3b591;box-shadow:0 12px 28px #70452d25}.hero-kicker{font-size:11px;font-weight:750;letter-spacing:4px;color:#f9e7d4}.hero .hero-main{font-size:clamp(29px,8vw,47px);line-height:1.05;letter-spacing:1px;font-weight:900;margin:8px 0 0;color:#fff9f0;text-shadow:0 2px 10px #4a271b45}.hero-cashback{font-size:clamp(19px,5.5vw,29px);font-weight:850;letter-spacing:1px;color:#fff1dc;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.hero-cashback span{font-size:clamp(44px,12vw,66px);line-height:1;font-weight:950;color:#ffdf8d;text-shadow:0 3px 12px #3f1f1645}.hero .hero-note{font-size:13px;margin:3px 0 0;color:#fff0e3;opacity:.95}
+
+/* Main headline with dessert decorations at both edges */
+.hero{position:relative;overflow:hidden;isolation:isolate;min-height:295px;padding:38px 12px;gap:0}
+.hero-content{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px}
+.hero .hero-kicker{font-size:clamp(9px,2.5vw,13px);font-weight:800;letter-spacing:clamp(2px,.8vw,5px);text-align:center;white-space:nowrap}
+.hero .hero-main{font-size:clamp(21px,5.7vw,37px);line-height:1.13;letter-spacing:-.5px;font-weight:900;text-align:center;max-width:100%;margin:0;text-wrap:balance}
+.hero .hero-cashback{font-size:clamp(19px,5vw,29px);line-height:1.15;margin:0;gap:8px;display:flex;flex-wrap:nowrap;white-space:nowrap;align-items:baseline;justify-content:center}
+.hero .hero-cashback span{font-size:1.45em;line-height:1;display:inline}
+.hero-desserts{position:absolute;z-index:1;top:0;bottom:0;width:26%;pointer-events:none;display:flex;flex-direction:column;justify-content:space-around;align-items:center;opacity:.88;filter:drop-shadow(0 8px 8px #3d221c50)}
+.hero-desserts span{font-size:clamp(38px,8vw,74px);line-height:1;transform:rotate(-15deg)}
+.hero-desserts-left{left:-8%}.hero-desserts-right{right:-8%}.hero-desserts-right span{transform:rotate(16deg)}
+.hero-desserts span:nth-child(2){font-size:clamp(31px,7vw,59px)}
+@media(max-width:420px){.hero{min-height:255px;padding:29px 9px}.hero-content{gap:14px}.hero-desserts{width:24%;opacity:.65}.hero-desserts-left{left:-10%}.hero-desserts-right{right:-10%}.hero .hero-main{font-size:clamp(20px,5.6vw,25px)}.hero .hero-cashback{font-size:clamp(17px,4.9vw,22px)}}
