@@ -180,3 +180,14 @@ nav button{transition:color .2s,transform .2s}
 nav button.active .nav-icon{transform:translateY(-2px)}
 @media(max-width:430px){.product-card{gap:10px;padding:12px}.product-card .emoji{width:57px;height:61px}.product-card .details b{font-size:13px}.product-card .count{gap:4px}.product-card .count button{width:29px;height:31px}.section-intro{padding:23px 19px}.section-intro h1{font-size:30px}.profile-card{padding:19px}}
 @media(prefers-reduced-motion:reduce){main{animation:none}html{scroll-behavior:auto}}
+
+/* Caramel photo category tiles */
+.category-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:5px 0 25px}
+.category-gallery .category-photo{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;min-width:0;width:100%;height:190px;min-height:190px;margin:0;padding:0;border-radius:22px;border:2px solid #fff8f0;background-color:#ac765b;background-position:center;background-size:cover;box-shadow:0 11px 23px #4d2b2135;transition:transform .18s,box-shadow .18s}
+.category-gallery .category-photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 34%,#1b100bd9 100%)}
+.category-gallery .category-photo:active{transform:scale(.975)}
+.category-gallery .category-cakes{background-image:url("https://nibble-images.b-cdn.net/nibble/original_images/dessert-enak-di-plaza-indonesia-03.jpg")}
+.category-gallery .category-desserts{background-image:url("https://images.squarespace-cdn.com/content/v1/61cad38f755fec2450afb224/1670572709634-VW5SM380WASV0KKYCBKR/Onego%2BBio_%2Bapplications.jpg")}
+.category-gallery .category-caption{display:block;width:100%;padding:18px 8px 17px;color:#fffdf9;text-shadow:0 2px 8px #000a;font-size:20px;font-weight:800;letter-spacing:.2px;text-align:center;background:linear-gradient(0deg,#24130e55,transparent);line-height:1.2}
+.home-products{margin-top:15px}
+@media(max-width:420px){.category-gallery{gap:12px}.category-gallery .category-photo{height:165px;min-height:165px;border-radius:19px}.category-gallery .category-caption{font-size:18px;padding-bottom:15px}}
