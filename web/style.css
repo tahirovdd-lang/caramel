@@ -132,3 +132,51 @@ nav button .ui-icon{width:23px;height:23px}
 .drawer-panel{background:linear-gradient(180deg,#fffaf5,#f8ece2)}
 .drawer-link{border-radius:17px;min-height:62px;box-shadow:0 5px 13px #5e382116}
 @media(max-width:420px){main{padding:18px 15px 30px}.hero{min-height:295px;padding:38px 11px}.hero .hero-main{font-size:clamp(25px,7vw,31px);max-width:88%}.hero .hero-cashback{padding:9px 12px}.hero-desserts .dessert-photo,.hero-desserts .dessert-photo:nth-child(2){width:92px;height:92px}.row.wrap .pill{min-height:61px}}
+
+/* Modern Caramel — complete component system, 2026-12-02 */
+:root{--mc-ink:#39241e;--mc-cream:#fff9f3;--mc-tan:#f0ddc9;--mc-gold:#e7ae73;--mc-brown:#7c4932}
+html{scroll-behavior:smooth}body{color:var(--mc-ink)}
+button,.field,.card,.pill{font-family:inherit}
+button{touch-action:manipulation}
+button:active:not(:disabled){transform:translateY(1px) scale(.985)}
+header{min-height:78px}
+main{animation:mc-arrive .3s ease both}
+@keyframes mc-arrive{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+.section-intro{position:relative;overflow:hidden;padding:26px 23px 23px;margin:0 0 20px;border-radius:24px;background:linear-gradient(125deg,#fff8ef 0%,#f1dac5 100%);border:1px solid #ead0b7;box-shadow:inset 0 1px 0 #fff,0 9px 23px #69412513}
+.section-intro::after{content:"";position:absolute;width:130px;height:130px;border:1px solid #c78f6344;border-radius:50%;right:-42px;top:-65px;box-shadow:0 0 0 16px #fff6}
+.section-eyebrow{font-size:10px;letter-spacing:3px;font-weight:800;color:#a66d48;margin-bottom:10px}
+.section-intro h1{font-family:Georgia,"Times New Roman",serif;font-size:34px;font-weight:700;letter-spacing:-1px;margin:0;color:#42281e}
+.section-intro .muted{font-size:13px;line-height:1.6;margin:12px 0 0;max-width:85%}
+.card{position:relative;overflow:hidden}
+.product-card{display:flex;gap:16px;min-height:110px;align-items:center;padding:17px;border:1px solid #ead4c0;background:linear-gradient(130deg,#fffefb,#fff7ee);box-shadow:0 7px 19px #613c2415,inset 0 1px 0 #fff}
+.product-card .emoji{width:73px;height:73px;border-radius:19px;box-shadow:inset 0 2px 0 #fff,0 3px 10px #7643211c}
+.product-card .details b{font-size:15px;color:#4b3026;line-height:1.35}
+.product-card .price{color:#a26945;font-size:15px}
+.product-card .count{background:#fff6ed;padding:4px;border:1px solid #ead5c2;border-radius:15px;gap:7px}
+.product-card .count button{border-radius:11px;width:34px;height:34px;padding:0;background:linear-gradient(145deg,#e7b58a,#ae704c);color:white;font-size:21px;box-shadow:inset 0 1px 0 #fff7,0 3px 7px #68402b24}
+.product-card .count b{min-width:14px;text-align:center;color:#5a3628}
+.checkout-card{padding:22px;background:linear-gradient(145deg,#fffdfa,#f9ebde);border:1px solid #e4cbb5;box-shadow:0 10px 25px #6540251a}
+.checkout-card>.row:first-child{font-size:18px;padding:4px 0 18px;margin-bottom:20px;border-bottom:1px dashed #d9b99e}
+.checkout-card label{display:block;margin:13px 0 2px;color:#68452f}
+.checkout-card .field{min-height:49px;background:#fffdfa;border:1px solid #dfc6b2;border-radius:14px;box-shadow:inset 0 2px 4px #6e3f1e09}
+.checkout-card textarea.field{min-height:96px;resize:vertical}
+.checkout-card .btn{margin-top:14px}
+.pickup-label{display:flex;align-items:center;width:max-content;max-width:100%;padding:11px 14px;border-radius:14px;background:#f5e7da;color:#80543d;border:1px solid #e6ceb9;font-size:13px;font-weight:750;margin:0 0 17px}
+.empty{background:linear-gradient(150deg,#fffdf9,#f7e8d9);border:1px dashed #dcbda5;border-radius:22px;padding:43px 18px;margin:18px 0;color:#8c6650;font-size:14px}
+.order-card{border-left:4px solid #b67952;padding:19px 20px}
+.order-card>.row{align-items:center}
+.order-card .row span{background:#f4e1d1;border-radius:10px;padding:7px 10px;color:#815039;font-size:12px;font-weight:750}
+.profile-card{background:radial-gradient(circle at 100% 0%,#f7dfc4,transparent 48%),linear-gradient(135deg,#fffdf9,#f3e0ce);border:1px solid #e3c3a8;padding:24px;box-shadow:0 12px 28px #65371f1c}
+.profile-card h2{font-family:Georgia,"Times New Roman",serif;font-size:23px;display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.profile-card>h1{display:inline-block;padding:13px 18px;border-radius:15px;background:linear-gradient(145deg,#ba7a51,#75422f);color:#fff7ed;font-size:28px;box-shadow:0 7px 16px #6b392637;margin:8px 0}
+.profile-card>p{line-height:1.6}
+.info-hero{background:linear-gradient(145deg,#fff8ef,#edc9a9);box-shadow:0 12px 24px #613c2419;border:1px solid #e7c4a4}
+.info-hero h1{font-family:Georgia,"Times New Roman",serif;font-size:31px}
+.drawer-shade{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.drawer-top{padding-bottom:16px;border-bottom:1px solid #e9d3c1}
+.drawer-link{transition:background .18s,transform .18s,box-shadow .18s}
+.drawer-link:active{transform:scale(.985)}
+nav button{transition:color .2s,transform .2s}
+nav button.active .nav-icon{transform:translateY(-2px)}
+@media(max-width:430px){.product-card{gap:10px;padding:12px}.product-card .emoji{width:57px;height:61px}.product-card .details b{font-size:13px}.product-card .count{gap:4px}.product-card .count button{width:29px;height:31px}.section-intro{padding:23px 19px}.section-intro h1{font-size:30px}.profile-card{padding:19px}}
+@media(prefers-reduced-motion:reduce){main{animation:none}html{scroll-behavior:auto}}
