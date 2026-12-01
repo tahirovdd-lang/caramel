@@ -56,7 +56,7 @@ const qty=id=>state.cart[id]||0;
 const cartRows=()=>state.products.filter(p=>qty(p.id));
 const cartTotal=()=>cartRows().reduce((sum,p)=>sum+p.price*qty(p.id),0);
 const product=p=>'<div class="card item"><div class="emoji">'+ico('cake','product-icon')+'</div><div class="details"><b>'+esc(p.name[state.lang]||p.name.ru)+'</b><div class="price">'+money(p.price)+'</div></div><div class="count"><button data-minus="'+esc(p.id)+'">−</button><b>'+qty(p.id)+'</b><button data-plus="'+esc(p.id)+'">+</button></div></div>';
-function navigation(){let pages=['home','menu','cart','orders','profile'];document.getElementById('nav').innerHTML=pages.map(k=>'<button data-page="'+k+'" class="'+(state.screen===k?'active':'')+'"><span>'+ico+'</span>'+tr(k)+(k==='cart'&&cartRows().length?' ('+cartRows().reduce((s,p)=>s+qty(p.id),0)+')':'')+'</button>').join('');document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>open(b.dataset.page));}
+function navigation(){let pages=['home','menu','cart','orders','profile'];document.getElementById('nav').innerHTML=pages.map(k=>'<button data-page="'+k+'" class="'+(state.screen===k?'active':'')+'"><span class="nav-icon">'+ico(k)+'</span>'+tr(k)+(k==='cart'&&cartRows().length?' ('+cartRows().reduce((s,p)=>s+qty(p.id),0)+')':'')+'</button>').join('');document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>open(b.dataset.page));}
 function render(){
 document.documentElement.lang=state.lang;
 document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('chosen',b.dataset.lang===state.lang));
