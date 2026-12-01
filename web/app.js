@@ -1,6 +1,24 @@
 const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
 const api=(window.CARAMEL_API||'').replace(/\/$/,'');
 const state={screen:'home',lang:localStorage.getItem('caramel_lang')||'ru',branch:'branch_1',cart:{},products:[],profile:null,orders:[],instagram:'',branches:{branch_1:'Филиал №1',branch_2:'Филиал №2'},ordersEnabled:false};
+const YANDEX_ORG='https://yandex.uz/maps/org/caramel/176976315824/?ll=66.925018%2C39.643230&z=16.86';
+const YANDEX_REVIEWS='https://yandex.uz/maps/org/caramel/176976315824/reviews/';
+const YANDEX_ROUTE='https://yandex.uz/maps/?rtext=~39.643230%2C66.925018&rtt=auto';
+const info={
+ ru:{about:'О нас',legal:'Для юридических лиц',route:'Построить маршрут',reviews:'Отзывы на Яндекс Картах',location:'Наш адрес на карте',aboutTitle:'Caramel — сладкие моменты каждый день',aboutText:'Добро пожаловать в Caramel! Здесь вы можете выбрать десерты, оформить самовывоз и получать кешбэк с покупок.',legalTitle:'Для юридических лиц',legalText:'Раздел корпоративных заказов готовится. Скоро здесь появятся условия сотрудничества, реквизиты и контакты для организаций.',soon:'Информация появится позже',links:'Полезные ссылки'},
+ uz:{about:'Biz haqimizda',legal:'Yuridik shaxslar uchun',route:'Yo‘nalish qurish',reviews:'Yandex Xaritalardagi sharhlar',location:'Xaritadagi manzilimiz',aboutTitle:'Caramel — har kuni shirin lahzalar',aboutText:'Caramelga xush kelibsiz! Shirinliklarni tanlang, olib ketish uchun buyurtma bering va keshbek oling.',legalTitle:'Yuridik shaxslar uchun',legalText:'Korporativ buyurtmalar bo‘limi tayyorlanmoqda. Hamkorlik shartlari va tashkilotlar uchun ma’lumotlar keyinroq qo‘shiladi.',soon:'Ma’lumot keyinroq qo‘shiladi',links:'Foydali havolalar'},
+ tj:{about:'Дар бораи мо',legal:'Барои шахсони ҳуқуқӣ',route:'Сохтани масир',reviews:'Шарҳҳо дар Харитаҳои Яндекс',location:'Суроғаи мо дар харита',aboutTitle:'Caramel — лаҳзаҳои ширин ҳар рӯз',aboutText:'Ба Caramel хуш омадед! Шириниҳоро интихоб кунед, барои худгирӣ фармоиш диҳед ва кешбэк гиред.',legalTitle:'Барои шахсони ҳуқуқӣ',legalText:'Бахши фармоишҳои корпоративӣ омода мешавад. Шартҳои ҳамкорӣ ва маълумоти ташкилотҳо баъдтар илова мегарданд.',soon:'Маълумот баъдтар илова мешавад',links:'Пайвандҳои муфид'}
+};
+const ti=k=>info[state.lang]?.[k]||info.ru[k]||k;
+const safeExternal=url=>{if(tg?.openLink)tg.openLink(url);else window.open(url,'_blank','noopener,noreferrer')};
+const drawer=()=>document.getElementById('drawer');
+function setDrawer(open){const d=drawer();d.classList.toggle('open',open);d.setAttribute('aria-hidden',String(!open));document.getElementById('burger').setAttribute('aria-expanded',String(open));}
+function renderDrawer(){
+ drawer().innerHTML='<div class="drawer-shade" data-close></div><div class="drawer-panel"><div class="drawer-top"><b>🍮 CARAMEL</b><button class="close-menu" data-close aria-label="Закрыть">×</button></div><button class="drawer-link" data-info="about">♡ '+ti('about')+'</button><button class="drawer-link" data-info="legal">▣ '+ti('legal')+'</button><div class="drawer-heading">'+ti('links')+'</div><button class="drawer-link" data-external="route">➤ '+ti('route')+'</button><button class="drawer-link" data-external="reviews">★ '+ti('reviews')+'</button><button class="drawer-link" data-external="map">⌖ '+ti('location')+'</button></div>';
+ drawer().querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>setDrawer(false));
+ drawer().querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>{setDrawer(false);open(b.dataset.info)});
+ drawer().querySelectorAll('[data-external]').forEach(b=>b.onclick=()=>{setDrawer(false);safeExternal(({route:YANDEX_ROUTE,reviews:YANDEX_REVIEWS,map:YANDEX_ORG})[b.dataset.external])});
+}
 const t={
 ru:{home:'Главная',menu:'Меню',cart:'Корзина',orders:'Заказы',profile:'Профиль',welcome:'Десерты с любовью',subtitle:'Заказывайте любимые десерты с самовывозом',bonus:'Кешбэк 5% после получения заказа',categories:'Наши десерты',all:'Всё меню',cakes:'Торты',desserts:'Десерты',pickup:'Только самовывоз',branch:'Выберите филиал',phone:'Телефон',comment:'Комментарий',checkout:'Оформить заказ',total:'Итого',empty:'Пока пусто',status:'Статус',balance:'Доступный кешбэк',history:'История заказов',noorders:'Заказов пока нет',instagram:'Наш Instagram',demo:'Тестовое меню: реальные товары и цены ещё не добавлены',notready:'Заказы временно отключены до настройки меню и администраторов',saved:'Заказ сохранён',notconnected:'Администратор пока не подключён',error:'Ошибка'},
 uz:{home:'Bosh sahifa',menu:'Menyu',cart:'Savat',orders:'Buyurtmalar',profile:'Profil',welcome:'Mehr bilan tayyorlangan shirinliklar',subtitle:'Sevimli shirinliklaringizni olib ketish uchun buyurtma bering',bonus:'Buyurtma olingandan keyin 5% keshbek',categories:'Shirinliklarimiz',all:'Barcha menyu',cakes:'Tortlar',desserts:'Desertlar',pickup:'Faqat olib ketish',branch:'Filialni tanlang',phone:'Telefon',comment:'Izoh',checkout:'Buyurtma berish',total:'Jami',empty:'Hozircha bo‘sh',status:'Holat',balance:'Keshbek balansi',history:'Buyurtmalar tarixi',noorders:'Buyurtmalar yo‘q',instagram:'Instagram sahifamiz',demo:'Namuna menyu: haqiqiy mahsulot va narxlar kiritilmagan',notready:'Menyu va administratorlar sozlanmaguncha buyurtmalar o‘chirilgan',saved:'Buyurtma saqlandi',notconnected:'Administrator hali ulanmagan',error:'Xatolik'},
@@ -24,9 +42,11 @@ function navigation(){let pages=[['home','⌂'],['menu','▤'],['cart','🛒'],[
 function render(){
 document.documentElement.lang=state.lang;
 document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('chosen',b.dataset.lang===state.lang));
-navigation();
+navigation();renderDrawer();
 const branchOptions=Object.entries(state.branches).map(([key,val])=>'<option value="'+esc(key)+'" '+(state.branch===key?'selected':'')+'>'+esc(val)+'</option>').join('');
 let content='';
+if(state.screen==='about')content='<div class="info-hero"><span class="info-mark">🍮</span><h1>'+ti('aboutTitle')+'</h1><p>'+ti('aboutText')+'</p></div><div class="card"><h2>'+ti('location')+'</h2><button class="btn" data-external-page="map">'+ti('location')+'</button> <button class="btn alt" data-external-page="route">'+ti('route')+'</button></div>';
+if(state.screen==='legal')content='<div class="info-hero"><span class="info-mark">▣</span><h1>'+ti('legalTitle')+'</h1><p>'+ti('legalText')+'</p></div><div class="card"><b>'+ti('soon')+'</b></div>';
 if(state.screen==='home')content='<div class="hero"><h1>CARAMEL</h1><strong>'+tr('welcome')+'</strong><p>'+tr('subtitle')+'</p><p>🎁 '+tr('bonus')+'</p></div><h2>'+tr('categories')+'</h2><div class="row wrap"><button class="pill" data-goto="menu">'+tr('cakes')+'</button><button class="pill" data-goto="menu">'+tr('desserts')+'</button></div><h2>'+tr('all')+'</h2>'+state.products.slice(0,3).map(product).join('')+'<p class="muted">'+tr('demo')+'</p>'+(state.instagram?'<p><a href="'+esc(state.instagram)+'" target="_blank" rel="noopener noreferrer">📸 '+tr('instagram')+'</a></p>':'');
 if(state.screen==='menu')content='<h1>'+tr('menu')+'</h1><p class="muted">'+tr('demo')+'</p>'+state.products.map(product).join('')+(!state.products.length?'<div class="empty">'+tr('empty')+'</div>':'');
 if(state.screen==='cart')content='<h1>'+tr('cart')+'</h1><p>🚶 '+tr('pickup')+'</p>'+(cartRows().length?cartRows().map(product).join(''):'<div class="empty">'+tr('empty')+'</div>')+'<div class="card"><div class="row"><b>'+tr('total')+'</b><b>'+money(cartTotal())+'</b></div><label>'+tr('branch')+'</label><select id="branch" class="field">'+branchOptions+'</select><label>'+tr('phone')+'</label><input id="phone" class="field" type="tel" inputmode="tel" placeholder="+998..." value="'+esc(state.profile?.phone||'')+'"><label>'+tr('comment')+'</label><textarea id="comment" class="field" rows="3"></textarea><button class="btn" style="width:100%" id="checkout" '+(!state.ordersEnabled||!cartRows().length?'disabled':'')+'>'+tr('checkout')+'</button><p class="muted">'+(!state.ordersEnabled?tr('notready'):'')+'</p></div>';
@@ -36,10 +56,13 @@ el().innerHTML=content;
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>open(b.dataset.goto));
 document.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{let id=b.dataset.plus;state.cart[id]=Math.min(99,qty(id)+1);render();});
 document.querySelectorAll('[data-minus]').forEach(b=>b.onclick=()=>{let id=b.dataset.minus;state.cart[id]=Math.max(0,qty(id)-1);render();});
+document.querySelectorAll('[data-external-page]').forEach(b=>b.onclick=()=>safeExternal(({map:YANDEX_ORG,route:YANDEX_ROUTE})[b.dataset.externalPage]));
 const select=document.getElementById('branch');if(select)select.onchange=e=>state.branch=e.target.value;
 const checkout=document.getElementById('checkout');if(checkout)checkout.onclick=sendOrder;
 }
 async function open(page){state.screen=page;if(page==='profile')await profile();if(page==='orders')await getOrders();render();}
 async function sendOrder(){if(!state.ordersEnabled||!cartRows().length)return;const phone=document.getElementById('phone').value;const comment=document.getElementById('comment').value;const branch=document.getElementById('branch').value;const btn=document.getElementById('checkout');btn.disabled=true;try{const r=await xhr('/api/order',{branch,phone,comment,items:cartRows().map(p=>({id:p.id,qty:qty(p.id)}))});state.cart={};toast(tr('saved')+' #'+r.order_id+(r.admin_notified?'':' — '+tr('notconnected')));await open('orders');}catch(e){toast(tr('error')+': '+e.message);btn.disabled=false;}}
+document.getElementById('burger').onclick=()=>setDrawer(!drawer().classList.contains('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setDrawer(false)});
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{state.lang=b.dataset.lang;localStorage.setItem('caramel_lang',state.lang);render();}));
 (async()=>{await getMenu();await profile();render();})();
