@@ -191,3 +191,7 @@ nav button.active .nav-icon{transform:translateY(-2px)}
 .category-gallery .category-caption{display:block;width:100%;padding:18px 8px 17px;color:#fffdf9;text-shadow:0 2px 8px #000a;font-size:20px;font-weight:800;letter-spacing:.2px;text-align:center;background:linear-gradient(0deg,#24130e55,transparent);line-height:1.2}
 .home-products{margin-top:15px}
 @media(max-width:420px){.category-gallery{gap:12px}.category-gallery .category-photo{height:165px;min-height:165px;border-radius:19px}.category-gallery .category-caption{font-size:18px;padding-bottom:15px}}
+
+/* Instagram drawer action awaiting its official profile link */
+.drawer-link.instagram-pending{display:flex;align-items:center;gap:10px;opacity:1;cursor:default;color:#81533f;background:linear-gradient(145deg,#fffaf5,#f3e2d6);border:1px solid #e7cdb8;box-shadow:inset 0 1px 0 #fff,0 3px 10px #633b2010}
+.drawer-link.instagram-pending .ui-icon{flex:none;color:#aa684c}
