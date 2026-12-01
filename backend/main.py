@@ -1,0 +1,145 @@
+import asyncio, hashlib, hmac, json, logging, os, re, time
+from urllib.parse import parse_qsl, urlparse
+from html import escape
+from aiohttp import web
+from aiogram import Bot, Dispatcher, F
+from aiogram.filters import CommandStart
+from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo, CallbackQuery, Message
+from aiogram.client.default import DefaultBotProperties
+import db, sheets
+
+logging.basicConfig(level=logging.INFO)
+TOKEN=os.environ['BOT_TOKEN']
+WEBAPP=os.environ['WEBAPP_URL']
+PORT=int(os.getenv('PORT','3000'))
+ENABLE_ORDERS=os.getenv('ENABLE_ORDERS','false').lower()=='true'
+BOT=Bot(TOKEN,default=DefaultBotProperties(parse_mode='HTML'))
+DP=Dispatcher()
+
+def ids(key):
+ return {int(x.strip()) for x in os.getenv(key,'').split(',') if x.strip().isdigit()}
+
+ADMINS={'branch_1':ids('BRANCH_1_ADMIN_IDS'),'branch_2':ids('BRANCH_2_ADMIN_IDS')}
+OWNERS=ids('OWNER_IDS')
+
+def verify(init_data):
+ try:
+  data=dict(parse_qsl(init_data,keep_blank_values=True))
+  digest=data.pop('hash')
+  auth_date=int(data.get('auth_date','0'))
+  if abs(time.time()-auth_date)>86400:return None
+  check='\n'.join(f'{k}={v}' for k,v in sorted(data.items()))
+  secret=hmac.new(b'WebAppData',TOKEN.encode(),hashlib.sha256).digest()
+  expected=hmac.new(secret,check.encode(),hashlib.sha256).hexdigest()
+  if not hmac.compare_digest(digest,expected):return None
+  user=json.loads(data['user'])
+  return user if isinstance(user.get('id'),int) else None
+ except (ValueError,KeyError,TypeError,json.JSONDecodeError):return None
+
+async def payload(req):
+ try:p=await req.json()
+ except Exception:raise web.HTTPBadRequest(text='Invalid JSON')
+ if not isinstance(p,dict):raise web.HTTPBadRequest(text='Invalid JSON object')
+ u=verify(str(p.get('init_data','')))
+ if not u:raise web.HTTPUnauthorized(text='Open from Telegram')
+ return p,u
+
+async def profile(req):
+ p,u=await payload(req)
+ db.upsert_user(u,lang=p.get('lang',''))
+ person=db.profile(u['id'])
+ await sheets.mirror(person)
+ return web.json_response({'user':person,'branches':db.BRANCHES,'instagram':os.getenv('INSTAGRAM_URL','')})
+
+async def menu(req):
+ return web.json_response({'products':db.MENU,'demo':True,'orders_enabled':ENABLE_ORDERS and all(ADMINS.values())})
+
+async def history(req):
+ p,u=await payload(req)
+ return web.json_response({'orders':db.orders(u['id'])})
+
+async def order(req):
+ if not ENABLE_ORDERS:raise web.HTTPServiceUnavailable(text='Приём заказов пока не открыт')
+ if not all(ADMINS.values()):raise web.HTTPServiceUnavailable(text='Администраторы филиалов ещё не подключены')
+ p,u=await payload(req)
+ branch=p.get('branch')
+ if branch not in db.BRANCHES:raise web.HTTPBadRequest(text='Выберите филиал')
+ phone=str(p.get('phone','')).strip()
+ if not re.fullmatch(r'\+?[0-9 ()-]{9,22}',phone):raise web.HTTPBadRequest(text='Укажите телефон')
+ raw=p.get('items')
+ if not isinstance(raw,list) or not raw or len(raw)>50:raise web.HTTPBadRequest(text='Пустая корзина')
+ catalog={x['id']:x for x in db.MENU}
+ normalized=[];total=0
+ for line in raw:
+  if not isinstance(line,dict):raise web.HTTPBadRequest(text='Invalid item')
+  item=catalog.get(line.get('id'))
+  qty=line.get('qty')
+  if not item or type(qty) is not int or not 1<=qty<=99:raise web.HTTPBadRequest(text='Invalid quantity')
+  normalized.append({'id':item['id'],'name':item['name']['ru'],'qty':qty,'price':item['price']})
+  total+=item['price']*qty
+ if total>100000000:raise web.HTTPBadRequest(text='Total too high')
+ comment=str(p.get('comment',''))[:500]
+ db.upsert_user(u,phone=phone,lang=p.get('lang',''))
+ oid=db.create_order(u['id'],branch,normalized,total,phone,comment)
+ await sheets.mirror(db.profile(u['id']))
+ lines='\n'.join(f"• {x['name']} × {x['qty']} — {x['price']*x['qty']:,} сум" for x in normalized)
+ message=f"🍰 <b>НОВЫЙ ЗАКАЗ CARAMEL #{oid}</b>\n🏪 {escape(db.BRANCHES[branch])}\n👤 {escape(u.get('first_name','Клиент'))} (ID {u['id']})\n📞 {escape(phone)}\n\n{escape(lines)}\n\n💰 <b>{total:,} сум</b>\n💬 {escape(comment)}\n🚶 Самовывоз"
+ kb=buttons(oid,'new')
+ delivered=0
+ for admin in ADMINS[branch]|OWNERS:
+  try:await BOT.send_message(admin,message,reply_markup=kb);delivered+=1
+  except Exception:logging.exception('Cannot notify admin %s',admin)
+ if not delivered:logging.warning('Order %s saved but no admin notified',oid)
+ return web.json_response({'ok':True,'order_id':oid,'total':total,'admin_notified':bool(delivered)})
+
+def buttons(oid,status):
+ actions={'new':[('✅ Принять','accepted'),('❌ Отменить','cancelled')],'accepted':[('👩‍🍳 Готовится','preparing'),('✅ Готово','ready'),('❌ Отменить','cancelled')],'preparing':[('✅ Готово','ready'),('❌ Отменить','cancelled')],'ready':[('📦 Выдан','completed'),('❌ Отменить','cancelled')]}.get(status,[])
+ return InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text=label,callback_data=f'st:{oid}:{val}')] for label,val in actions]) if actions else None
+
+@DP.callback_query(F.data.startswith('st:'))
+async def change(q:CallbackQuery):
+ try:
+  _,oid_s,status=q.data.split(':');oid=int(oid_s)
+  record=db.get_order(oid)
+  if not record:raise ValueError('Заказ не найден')
+  if q.from_user.id not in ADMINS[record['branch']]|OWNERS:
+   await q.answer('Нет доступа',show_alert=True);return
+  uid,bonus=db.set_status(oid,status)
+  await sheets.mirror(db.profile(uid))
+  if q.message:await q.message.edit_reply_markup(reply_markup=buttons(oid,status))
+  await q.answer('Статус обновлён')
+  try:await BOT.send_message(uid,f'🍰 Заказ #{oid}: {status}'+(f'\n🎁 Начислен кешбэк: {bonus:,} сум' if bonus else ''))
+  except Exception:logging.exception('Cannot notify client')
+ except (ValueError,KeyError) as e:await q.answer(str(e),show_alert=True)
+
+@DP.message(CommandStart())
+async def start(m:Message):
+ u=m.from_user
+ db.upsert_user({'id':u.id,'username':u.username or '','first_name':u.first_name or ''})
+ await sheets.mirror(db.profile(u.id))
+ kb=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text='🍰 Открыть Caramel',web_app=WebAppInfo(url=WEBAPP))]])
+ await m.answer('🍰 <b>Добро пожаловать в Caramel!</b>\nДесерты, самовывоз и кешбэк 5%.',reply_markup=kb)
+
+async def health(req):return web.json_response({'ok':True,'service':'caramel','orders_enabled':ENABLE_ORDERS and all(ADMINS.values())})
+
+@web.middleware
+async def cors(req,handler):
+ if req.method=='OPTIONS':response=web.Response(status=204)
+ else:response=await handler(req)
+ origin=req.headers.get('Origin','')
+ allowed=urlparse(WEBAPP).scheme+'://'+urlparse(WEBAPP).netloc
+ if origin==allowed:
+  response.headers['Access-Control-Allow-Origin']=origin
+  response.headers['Vary']='Origin'
+ response.headers['Access-Control-Allow-Headers']='Content-Type'
+ response.headers['Access-Control-Allow-Methods']='GET,POST,OPTIONS'
+ return response
+
+async def main():
+ db.init()
+ app=web.Application(middlewares=[cors],client_max_size=65536)
+ app.add_routes([web.get('/api/health',health),web.get('/api/menu',menu),web.post('/api/profile',profile),web.post('/api/orders',history),web.post('/api/order',order),web.options('/{tail:.*}',health)])
+ runner=web.AppRunner(app);await runner.setup();await web.TCPSite(runner,'0.0.0.0',PORT).start()
+ try:await DP.start_polling(BOT)
+ finally:await runner.cleanup();await BOT.session.close()
+if __name__=='__main__':asyncio.run(main())

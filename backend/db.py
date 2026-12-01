@@ -1,0 +1,72 @@
+import json, os, sqlite3, threading, time
+from contextlib import contextmanager
+
+DB = os.getenv('DB_PATH','caramel.sqlite3')
+LOCK = threading.RLock()
+BRANCHES = {'branch_1':'Филиал №1','branch_2':'Филиал №2'}
+MENU = [
+ {'id':'cake_1','category':'cakes','name':{'ru':'Торт шоколадный','uz':'Shokoladli tort','tj':'Торти шоколадӣ'},'price':65000,'emoji':'🍫'},
+ {'id':'cake_2','category':'cakes','name':{'ru':'Чизкейк','uz':'Chizkeyk','tj':'Чизкейк'},'price':48000,'emoji':'🍰'},
+ {'id':'dessert_1','category':'desserts','name':{'ru':'Тирамису','uz':'Tiramisu','tj':'Тирамису'},'price':42000,'emoji':'🍮'},
+ {'id':'dessert_2','category':'desserts','name':{'ru':'Эклер','uz':'Ekler','tj':'Эклер'},'price':23000,'emoji':'🥐'},
+]
+# IMPORTANT: demo catalog only. Replace items/prices before ENABLE_ORDERS=true.
+@contextmanager
+def conn():
+ with LOCK:
+  c=sqlite3.connect(DB,timeout=20)
+  c.row_factory=sqlite3.Row
+  try:
+   yield c
+   c.commit()
+  except:
+   c.rollback();raise
+  finally:c.close()
+
+def init():
+ with conn() as c:
+  c.executescript("""CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, username TEXT, name TEXT, phone TEXT, lang TEXT DEFAULT 'ru', cashback INTEGER DEFAULT 0, created_at INTEGER);
+CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, branch TEXT NOT NULL, items TEXT NOT NULL, total INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'new', comment TEXT, phone TEXT, created_at INTEGER NOT NULL, cashback_awarded INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS ledger(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER, order_id INTEGER UNIQUE, amount INTEGER, created_at INTEGER);""")
+
+def upsert_user(user,phone='',lang=''):
+ with conn() as c:
+  c.execute('INSERT OR IGNORE INTO users(id,username,name,created_at) VALUES(?,?,?,?)',(user['id'],user.get('username',''),user.get('first_name',''),int(time.time())))
+  c.execute('UPDATE users SET username=?,name=? WHERE id=?',(user.get('username',''),user.get('first_name',''),user['id']))
+  if phone:c.execute('UPDATE users SET phone=? WHERE id=?',(phone,user['id']))
+  if lang in ('ru','uz','tj'):c.execute('UPDATE users SET lang=? WHERE id=?',(lang,user['id']))
+
+def profile(uid):
+ with conn() as c:
+  r=c.execute('SELECT * FROM users WHERE id=?',(uid,)).fetchone()
+  return dict(r) if r else None
+
+def orders(uid):
+ with conn() as c:
+  return [dict(r) for r in c.execute('SELECT * FROM orders WHERE user_id=? ORDER BY id DESC LIMIT 50',(uid,))]
+
+def create_order(uid,branch,items,total,phone,comment):
+ with conn() as c:
+  cur=c.execute('INSERT INTO orders(user_id,branch,items,total,phone,comment,created_at) VALUES(?,?,?,?,?,?,?)',(uid,branch,json.dumps(items,ensure_ascii=False),total,phone,comment,int(time.time())))
+  return cur.lastrowid
+
+def get_order(oid):
+ with conn() as c:
+  r=c.execute('SELECT * FROM orders WHERE id=?',(oid,)).fetchone()
+  return dict(r) if r else None
+
+def set_status(oid,status):
+ allowed={'new':{'accepted','cancelled'},'accepted':{'preparing','ready','cancelled'},'preparing':{'ready','cancelled'},'ready':{'completed','cancelled'},'completed':set(),'cancelled':set()}
+ with conn() as c:
+  c.execute('BEGIN IMMEDIATE')
+  r=c.execute('SELECT * FROM orders WHERE id=?',(oid,)).fetchone()
+  if not r:raise ValueError('Заказ не найден')
+  if status not in allowed[r['status']]:raise ValueError('Недопустимый переход статуса')
+  c.execute('UPDATE orders SET status=? WHERE id=?',(status,oid))
+  bonus=0
+  if status=='completed' and not r['cashback_awarded']:
+   bonus=r['total']*5//100
+   c.execute('UPDATE users SET cashback=cashback+? WHERE id=?',(bonus,r['user_id']))
+   c.execute('INSERT INTO ledger(user_id,order_id,amount,created_at) VALUES(?,?,?,?)',(r['user_id'],oid,bonus,int(time.time())))
+   c.execute('UPDATE orders SET cashback_awarded=1 WHERE id=?',(oid,))
+  return r['user_id'],bonus
