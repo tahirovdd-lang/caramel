@@ -92,3 +92,43 @@ nav button .ui-icon{width:23px;height:23px;stroke-width:1.85}
 .info-hero{background:linear-gradient(135deg,#fff2e6,#efd1ba);border:1px solid #f0d9c6;box-shadow:0 6px 20px #673d2310}
 @media(max-width:370px){.brand{font-size:16px;gap:6px}.brand-symbol{width:30px;height:30px;font-size:19px}.lang button{min-width:31px;padding:8px 5px}header{padding:14px 11px}.brand-group{gap:8px}}
 @media(prefers-reduced-motion:reduce){button,.drawer-shade,.drawer-panel{transition:none!important}}
+
+/* Modern Caramel v2 — visual refresh: editorial confectionery storefront */
+:root{--mc-espresso:#38241f;--mc-caramel:#b66d40;--mc-amber:#e4a66d;--mc-milk:#fff8ef}
+body{background:#f2e9df}
+.app{background:linear-gradient(180deg,#fff9f2 0%,#fffdf9 55%,#f9f0e8 100%);box-shadow:0 12px 55px #4d2c1b13}
+header{padding:15px 17px;background:#fff9f3;box-shadow:0 8px 24px #50301d0a;border-bottom:1px solid #ead8c8}
+.brand{font-size:19px;letter-spacing:2.4px;color:#432b24}
+.brand-symbol{width:37px;height:37px;border-radius:13px;background:linear-gradient(145deg,#e5ae79 0%,#b46d43 45%,#6f3e2b 100%);box-shadow:inset 0 2px 1px #fff7,0 5px 12px #69381f3b;font-size:25px}
+.burger{border-radius:14px;width:46px;height:46px;background:#fff8f1;box-shadow:0 4px 12px #6b41211b}
+.lang{background:#f4e8de;border-radius:16px;padding:4px}.lang button{border-radius:12px;padding:10px 9px}.lang button.chosen{background:linear-gradient(145deg,#c78b61,#7c4732);box-shadow:0 4px 10px #60392335}
+main{padding:22px 18px 36px}
+.hero{min-height:330px;border:0;border-radius:28px;background:radial-gradient(ellipse at 50% 10%,#dba97f 0%,#bb7d54 43%,#7b4736 100%);box-shadow:0 18px 30px #794a3335,inset 0 2px 0 #fff4;padding:40px 22px}
+.hero::before{content:"";position:absolute;inset:10px;border:1px solid #fff6;border-radius:21px;pointer-events:none}
+.hero::after{content:"";position:absolute;left:15%;right:15%;bottom:18px;height:1px;background:linear-gradient(90deg,transparent,#ffe4bd99,transparent)}
+.hero-content{gap:19px}
+.hero .hero-kicker{font-size:11px;letter-spacing:5px;color:#fff2dc;font-weight:650}
+.hero .hero-main{font-family:Georgia,"Times New Roman",serif;font-size:clamp(27px,7.3vw,46px);font-weight:700;line-height:1.08;letter-spacing:-.6px;text-shadow:0 3px 12px #45251940;max-width:85%}
+.hero .hero-cashback{font-size:clamp(16px,4.6vw,25px);letter-spacing:.3px;font-weight:750;color:#fff9ed;background:#542d243d;border:1px solid #ffe4c544;padding:10px 17px;border-radius:999px;box-shadow:inset 0 1px 0 #fff2}
+.hero .hero-cashback span{font-size:1.65em;color:#ffe19a}
+.hero-desserts{opacity:.97}
+.hero-desserts .dessert-photo,.hero-desserts .dessert-photo:nth-child(2){border:5px solid #fff1df;box-shadow:0 9px 22px #2c170e65}
+.hero-desserts-left{left:-14%}.hero-desserts-right{right:-14%}
+main>h2{font-family:Georgia,"Times New Roman",serif;font-size:26px;font-weight:700;letter-spacing:-.6px;color:#42291f;margin:30px 0 16px}
+.row.wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.row.wrap .pill{margin:0;width:100%;justify-content:center;min-height:66px;border-radius:19px;font-size:16px;font-weight:750;color:#78452f;background:linear-gradient(145deg,#fffefd,#f3e2d4);border:1px solid #e7c5aa;box-shadow:inset 0 2px 1px #fff,0 6px 13px #6740271c}
+.row.wrap .pill:active{background:#f0d6c2}
+.card{border-radius:22px;border:1px solid #ebd7c7;box-shadow:0 8px 22px #5e361d0d;background:#fffdfb}
+.item{padding:15px}
+.emoji{border-radius:18px;background:linear-gradient(145deg,#f7dfca,#fff6ea);box-shadow:inset 0 2px 1px #fff}
+.btn{background:linear-gradient(155deg,#d29969 0%,#a86641 46%,#70402d 100%);border-radius:15px;min-height:50px;box-shadow:inset 0 2px 1px #fff6,0 6px 13px #73412c38}
+.btn.alt{background:linear-gradient(150deg,#fffefa,#f2e1d3);box-shadow:inset 0 1px 0 #fff,0 4px 10px #68452a1a}
+nav{background:#fffaf5;border-top:1px solid #e8d4c3;box-shadow:0 -9px 26px #58301c19;padding:11px 6px max(12px,env(safe-area-inset-bottom))}
+nav button{min-height:64px;border-radius:17px;font-size:11px;gap:5px}
+nav button .nav-icon{height:39px;width:45px;border-radius:14px}
+nav button.active .nav-icon{background:linear-gradient(155deg,#e8b88e,#b5744e);color:#fff9f2;box-shadow:inset 0 1px 0 #fff6,0 4px 10px #7843263b}
+nav button.active{color:#6b3e2c}
+nav button .ui-icon{width:23px;height:23px}
+.drawer-panel{background:linear-gradient(180deg,#fffaf5,#f8ece2)}
+.drawer-link{border-radius:17px;min-height:62px;box-shadow:0 5px 13px #5e382116}
+@media(max-width:420px){main{padding:18px 15px 30px}.hero{min-height:295px;padding:38px 11px}.hero .hero-main{font-size:clamp(25px,7vw,31px);max-width:88%}.hero .hero-cashback{padding:9px 12px}.hero-desserts .dessert-photo,.hero-desserts .dessert-photo:nth-child(2){width:92px;height:92px}.row.wrap .pill{min-height:61px}}
