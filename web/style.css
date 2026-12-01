@@ -195,3 +195,34 @@ nav button.active .nav-icon{transform:translateY(-2px)}
 /* Instagram drawer action awaiting its official profile link */
 .drawer-link.instagram-pending{display:flex;align-items:center;gap:10px;opacity:1;cursor:default;color:#81533f;background:linear-gradient(145deg,#fffaf5,#f3e2d6);border:1px solid #e7cdb8;box-shadow:inset 0 1px 0 #fff,0 3px 10px #633b2010}
 .drawer-link.instagram-pending .ui-icon{flex:none;color:#aa684c}
+
+/* Premium Caramel dessert catalog */
+.catalog-search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #ead6c5;border-radius:17px;padding:0 14px;box-shadow:0 4px 14px #633b2010;margin:16px 0 13px;color:#9a6d53}
+.catalog-search input{border:0;background:transparent;outline:0;width:100%;height:49px;font:inherit;color:#4c3125;min-width:0}
+.category-scroller{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none;margin:0 -17px 19px;padding:2px 17px 9px}
+.category-scroller::-webkit-scrollbar{display:none}
+.category-scroller .pill{flex:none;margin:0;white-space:nowrap}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:12px 0 22px}
+.product-tile{background:#fff;border:1px solid #eddfd4;border-radius:19px;overflow:hidden;box-shadow:0 5px 18px #59342112;min-width:0}
+.product-picture{position:relative;display:block;width:100%;aspect-ratio:1.08;border:0;padding:0;background:linear-gradient(145deg,#f4dfca,#fff6ec);overflow:hidden;cursor:pointer}
+.product-picture img,.detail-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.product-placeholder{display:grid;place-items:center;width:100%;height:100%;color:#b47b58}.product-placeholder .ui-icon{width:53px;height:53px;stroke-width:1.1}
+.product-badge{position:absolute;top:9px;left:9px;background:#fff9ef;color:#865137;font-size:10px;font-weight:800;padding:6px 8px;border-radius:9px;box-shadow:0 2px 8px #44281923}
+.product-info{padding:12px;display:flex;flex-direction:column;gap:6px}
+.product-title{font-size:14px;line-height:1.3;font-weight:750;text-align:left;border:0;background:none;color:#4b3024;padding:0;cursor:pointer;min-height:36px}
+.product-weight{color:#a37d6b;font-size:12px}
+.product-description{font-size:11px;color:#9a7868;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-top:7px;flex-wrap:wrap}
+.product-bottom strong{font-size:13px;white-space:nowrap;color:#71432f}
+.product-actions{display:flex;align-items:center;gap:5px;font-size:12px}
+.product-step{display:grid;place-items:center;width:31px;height:31px;padding:0;border:1px solid #e9d2bf;border-radius:10px;background:#fff4e9;color:#85543b;cursor:pointer}
+.product-step.add{background:linear-gradient(145deg,#b97a55,#7e4832);color:white;border-color:#9c6246;box-shadow:0 3px 7px #75452f30}
+.product-step .ui-icon{width:16px;height:16px}
+.detail-backdrop{position:fixed;inset:0;z-index:40;background:#24140d9c;display:flex;align-items:center;justify-content:center;padding:20px}
+.detail-panel{position:relative;width:min(440px,100%);max-height:90dvh;overflow:auto;border-radius:24px;background:#fffaf5;box-shadow:0 25px 60px #150d0b60}
+.detail-close{position:absolute;z-index:1;right:12px;top:12px;width:39px;height:39px;border:1px solid #e5d1be;border-radius:12px;background:#fffaf3;color:#754b37}
+.detail-photo{width:100%;aspect-ratio:1.3;background:#f4dfca}
+.detail-body{padding:20px}.detail-body h2{margin:0 0 10px}.detail-body p{color:#846553;line-height:1.6}
+.detail-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}.detail-footer strong{font-size:20px;color:#71432f}
+.detail-footer .btn{display:flex;align-items:center;gap:7px}
+@media(max-width:360px){.product-grid{gap:9px}.product-info{padding:9px}.product-bottom strong{font-size:12px}.product-title{font-size:13px}}
