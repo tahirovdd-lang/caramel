@@ -1,33 +1,19 @@
-name: Deploy Caramel Mini App to GitHub Pages
+name: Verify Caramel static site
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'web/**'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: true
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Upload static web directory
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: web
-      - name: Deploy Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+      - name: Check published assets
+        run: |
+          test -s index.html
+          test -s web/index.html
+          test -s web/style.css
+          test -s web/app.js
+          test -s web/config.js
+# GitHub Pages is published from main branch, repository root.
+# This workflow intentionally does not deploy to avoid competing Pages deployments.
