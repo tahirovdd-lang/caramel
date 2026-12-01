@@ -226,3 +226,52 @@ nav button.active .nav-icon{transform:translateY(-2px)}
 .detail-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}.detail-footer strong{font-size:20px;color:#71432f}
 .detail-footer .btn{display:flex;align-items:center;gap:7px}
 @media(max-width:360px){.product-grid{gap:9px}.product-info{padding:9px}.product-bottom strong{font-size:12px}.product-title{font-size:13px}}
+
+/* Modern Caramel v2 — cohesive warm, tactile mobile storefront */
+:root{--mc-cream:#fff9f2;--mc-vanilla:#f6e9dc;--mc-caramel:#b97950;--mc-caramel-deep:#7b4933;--mc-chocolate:#4b3025;--mc-border:#ead5c4}
+html{background:#f1e6dc}body{background:linear-gradient(180deg,#f5e8dc,#f9f0e9);color:var(--mc-chocolate)}
+.app{background:var(--mc-cream);box-shadow:0 12px 50px #4e291a15}
+header{background:linear-gradient(180deg,rgba(255,252,247,.98),rgba(255,247,239,.96));border-bottom:1px solid #ecd8c6;box-shadow:0 4px 18px #663a2210}
+.brand{font-weight:800;letter-spacing:1.45px}
+.brand-symbol{border-radius:12px;background:linear-gradient(145deg,#d5a078 0%,#a76b48 48%,#77452f 100%);box-shadow:inset 0 1px 1px #fff8,0 4px 9px #74432b30}
+.burger{box-shadow:inset 0 1px 0 #fff,0 3px 9px #633b201a}
+.lang button.chosen{box-shadow:inset 0 1px 0 #fff4,0 3px 9px #70402833}
+main{padding-bottom:30px}
+.hero{background:radial-gradient(ellipse at 45% -25%,#dbac83 0%,#b77c57 40%,#875039 75%,#633a2c 100%);border:1px solid #c9936b;box-shadow:inset 0 2px 1px #fff4,0 15px 30px #693b2528;border-radius:27px}
+.hero-content{filter:drop-shadow(0 2px 5px #4527191c)}
+.hero .hero-main{font-weight:900;letter-spacing:.1px;text-shadow:0 2px 8px #3b211b40}
+.hero .hero-cashback span{color:#ffe2a6;text-shadow:0 2px 10px #41241b45}
+h1,h2{color:var(--mc-chocolate)}
+.hero h1,.hero h2{color:#fffaf3}
+.section-intro{margin:4px 0 16px}.section-intro h1{font-size:29px;font-weight:850}
+.section-eyebrow{font-size:10px;letter-spacing:2.7px;color:#ad8166;font-weight:850;margin-bottom:8px}
+.category-gallery{gap:12px}
+.category-gallery .category-photo{box-shadow:inset 0 1px 0 #fff7,0 7px 15px #5f342322;border:2px solid #fff2e5;overflow:hidden}
+.category-gallery .category-photo:active{transform:scale(.985)}
+.category-caption{background:linear-gradient(0deg,#3b211ad9,#3b211a22);color:white;text-shadow:0 1px 3px #2b170e7a}
+.product-grid{gap:14px}
+.product-tile{border-radius:21px;border-color:#edd9c8;background:linear-gradient(165deg,#fffdfb,#fff8f1);box-shadow:0 5px 15px #693d2512,0 1px 2px #693d250a;transition:transform .2s,box-shadow .2s}
+.product-tile:active{transform:translateY(1px)}
+.product-picture{background:linear-gradient(145deg,#ecd1b7,#fff4e6)}
+.product-picture img{transition:transform .28s ease}
+@media(hover:hover){.product-picture:hover img{transform:scale(1.045)}.product-tile:hover{box-shadow:0 10px 24px #693d2520}}
+.product-badge{border:1px solid #f3dcc7;background:linear-gradient(160deg,#fffaf1,#f8e4cf);box-shadow:0 3px 9px #54301b24}
+.product-info{gap:7px}.product-title{color:#553427}.product-bottom strong{color:#6e3f2a}
+.product-step.add{background:linear-gradient(145deg,#c58b63,#a36a49 55%,#77452f);box-shadow:inset 0 1px 0 #fff5,0 4px 9px #75452f2e;border-color:#995e41}
+.btn{background:linear-gradient(160deg,#c68b63 0%,#ab6d4b 45%,#814b34 100%);box-shadow:inset 0 1px 0 #fff6,0 5px 12px #6538202d}
+.btn.alt{background:linear-gradient(165deg,#fffefb,#f3e4d6)}
+.pill{background:linear-gradient(160deg,#fffefa,#f6e7db);box-shadow:inset 0 1px 0 #fff,0 3px 8px #6c3a2210}
+.pill.active{background:linear-gradient(160deg,#bf845d,#8a5138);box-shadow:inset 0 1px 0 #fff5,0 4px 10px #74412b24}
+.card{background:linear-gradient(165deg,#fffefd,#fff9f3);box-shadow:0 6px 17px #59342110}
+.catalog-search{background:linear-gradient(160deg,#fff,#fffaf6);box-shadow:inset 0 1px 0 #fff,0 4px 12px #633b200d}
+nav{background:linear-gradient(180deg,rgba(255,252,248,.98),rgba(255,247,239,.99));box-shadow:0 -8px 22px #603b2714}
+nav button{transition:color .18s,transform .18s}
+nav button.active .nav-icon{background:linear-gradient(150deg,#f6e2d0,#eac7aa);color:#77442e;box-shadow:inset 0 1px 0 #fff9,0 3px 8px #8a57301c}
+nav button.active{color:#71402e}
+.drawer-panel{background:linear-gradient(180deg,#fffaf4,#f9eee5)}
+.drawer-link{background:linear-gradient(160deg,#fffdf9,#fff7f0);box-shadow:inset 0 1px 0 #fff,0 3px 10px #633b2010}
+.detail-panel{background:#fff9f2;box-shadow:0 26px 70px #190c075c}
+.detail-photo{background:linear-gradient(145deg,#ebc8ab,#fff1e2)}
+.detail-close{display:grid;place-items:center;box-shadow:0 3px 10px #53301d26}
+#toast{background:linear-gradient(145deg,#754630,#4e2d22);box-shadow:0 8px 22px #34201945}
+@media(prefers-reduced-motion:reduce){.product-picture img,.product-tile,nav button{transition:none}}
