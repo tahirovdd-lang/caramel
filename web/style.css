@@ -275,3 +275,41 @@ nav button.active{color:#71402e}
 .detail-close{display:grid;place-items:center;box-shadow:0 3px 10px #53301d26}
 #toast{background:linear-gradient(145deg,#754630,#4e2d22);box-shadow:0 8px 22px #34201945}
 @media(prefers-reduced-motion:reduce){.product-picture img,.product-tile,nav button{transition:none}}
+
+/* Modern Caramel 3: substantial homepage redesign, not just recoloring */
+.mc-home{display:flex;flex-direction:column;gap:0}
+.mc-showcase{position:relative;isolation:isolate;overflow:hidden;min-height:340px;border-radius:27px;background:linear-gradient(127deg,#f4ddc5 0%,#e7bf9d 48%,#c99470 100%);border:1px solid #ebc5a7;box-shadow:0 12px 28px #72442b27,inset 0 2px 0 #fff8;display:flex;align-items:center;padding:27px 22px}
+.mc-showcase:before{content:"";position:absolute;width:350px;height:350px;right:-155px;top:-75px;border:1px solid #fff8;border-radius:50%;z-index:-1}
+.mc-showcase:after{content:"";position:absolute;width:300px;height:300px;right:-150px;bottom:-150px;background:#fff2;border-radius:50%;z-index:-1}
+.mc-hero-copy{position:relative;z-index:2;width:64%;display:flex;flex-direction:column;align-items:flex-start}
+.mc-eyebrow{font-size:10px;font-weight:800;letter-spacing:2.3px;color:#815139}
+.mc-hero-script{font:italic 46px/1.1 Georgia,serif;letter-spacing:-2px;color:#75452e;margin:14px 0 4px}
+.mc-showcase h1{font:750 clamp(24px,5.4vw,34px)/1.1 Georgia,serif;color:#503126;letter-spacing:-.7px;margin:6px 0 11px;max-width:270px}
+.mc-showcase p{font-size:12px;line-height:1.6;color:#75513d;margin:0 0 19px;max-width:225px}
+.mc-hero-button{display:inline-flex;align-items:center;gap:6px;padding:13px 14px;border:1px solid #89553b;border-radius:13px;background:linear-gradient(150deg,#b67a53,#7d4b35);color:white;font-size:12px;font-weight:800;box-shadow:inset 0 1px #fff5,0 5px 12px #72412b38;cursor:pointer}
+.mc-hero-button .ui-icon{width:16px;height:16px}
+.mc-hero-visual{position:absolute;right:-38px;top:45px;width:53%;aspect-ratio:1;z-index:1}
+.mc-hero-photo{position:absolute;inset:6%;border-radius:50%;background:#eac8ac url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=85') center/cover;box-shadow:0 15px 27px #6239215c;border:6px solid #fff1df}
+.mc-photo-ring{position:absolute;inset:0;border:1px solid #fff9;border-radius:50%;pointer-events:none}
+.mc-hero-stamp{position:absolute;right:17px;bottom:18px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;width:77px;height:77px;border-radius:50%;background:linear-gradient(150deg,#fffaf0,#f3dfc7);border:2px dashed #ad7954;box-shadow:0 5px 14px #714b2a38;color:#815039;font-size:27px;font-weight:900;transform:rotate(10deg)}
+.mc-hero-stamp small{font-size:8px;letter-spacing:1px;font-weight:900}
+.mc-perks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0 24px}
+.mc-perks>div{display:flex;align-items:center;gap:9px;padding:13px 11px;border-radius:15px;background:linear-gradient(155deg,#fffefd,#f6e9dc);border:1px solid #edddce;box-shadow:0 3px 9px #5e35190c}
+.mc-perks .ui-icon{width:22px;height:22px;color:#a76e4c;flex:none}
+.mc-perks span{font-size:11px;line-height:1.35;font-weight:700;color:#6b4836}
+.mc-section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:3px 0 14px}
+.mc-section-title h2{margin:3px 0 0;font-size:23px}
+.mc-overline{font-size:9px;font-weight:850;letter-spacing:2.1px;color:#b17c5a}
+.mc-section-title>button{border:0;background:none;display:flex;align-items:center;gap:2px;color:#8e5c40;font-size:12px;font-weight:800;padding:7px 0;white-space:nowrap}
+.mc-section-title>button .ui-icon{width:16px;height:16px}
+.mc-category-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:25px}
+.mc-category-card{display:flex;flex-direction:column;overflow:hidden;padding:0;border-radius:20px;background:#fffaf5;border:1px solid #ead6c4;box-shadow:0 6px 15px #70452b18;text-align:left;cursor:pointer}
+.mc-category-image{width:100%;aspect-ratio:1.15;background-position:center;background-size:cover}
+.mc-cakes .mc-category-image{background-image:url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=85')}
+.mc-desserts .mc-category-image{background-image:url('https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=85')}
+.mc-category-label{display:flex;align-items:center;justify-content:space-between;padding:13px 12px;color:#65402e;font-size:14px}
+.mc-category-label .ui-icon{width:18px;height:18px;color:#a77250}
+.mc-bottom-note{display:flex;align-items:center;gap:12px;border-top:1px solid #ead8c8;padding:19px 3px 4px;color:#764d39}
+.mc-bottom-note b{font-size:12px;letter-spacing:1.5px}.mc-bottom-note p{font-size:12px;margin:4px 0 0;color:#9a7966}
+@media(max-width:400px){.mc-showcase{min-height:318px;padding:22px 16px}.mc-hero-script{font-size:39px}.mc-showcase h1{font-size:24px}.mc-hero-visual{right:-49px;top:60px;width:55%}.mc-hero-stamp{width:65px;height:65px;font-size:23px;right:11px;bottom:14px}.mc-perks span{font-size:10px}.mc-perks>div{padding:11px 8px}}
+@media(prefers-reduced-motion:reduce){.mc-hero-button,.mc-category-card{transition:none}}
