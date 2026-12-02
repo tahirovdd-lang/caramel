@@ -313,3 +313,29 @@ nav button.active{color:#71402e}
 .mc-bottom-note b{font-size:12px;letter-spacing:1.5px}.mc-bottom-note p{font-size:12px;margin:4px 0 0;color:#9a7966}
 @media(max-width:400px){.mc-showcase{min-height:318px;padding:22px 16px}.mc-hero-script{font-size:39px}.mc-showcase h1{font-size:24px}.mc-hero-visual{right:-49px;top:60px;width:55%}.mc-hero-stamp{width:65px;height:65px;font-size:23px;right:11px;bottom:14px}.mc-perks span{font-size:10px}.mc-perks>div{padding:11px 8px}}
 @media(prefers-reduced-motion:reduce){.mc-hero-button,.mc-category-card{transition:none}}
+
+/* Modern Caramel — motion system: graceful, GPU-friendly, accessible */
+@keyframes mcScreenIn{from{opacity:.55;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes mcRevealIn{from{opacity:0;transform:translate3d(0,19px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes mcHeroBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
+@keyframes mcStampGlow{0%,100%{box-shadow:0 5px 14px #714b2a38,0 0 0 0 #fff4}50%{box-shadow:0 6px 19px #714b2a48,0 0 0 8px #fff0}}
+@keyframes mcCartBump{0%,100%{transform:scale(1)}35%{transform:scale(1.23)}65%{transform:scale(.94)}}
+@keyframes mcModalIn{from{opacity:0}to{opacity:1}}
+@keyframes mcPanelIn{from{opacity:.65;transform:translate3d(0,20px,0) scale(.965)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.mc-screen-enter{animation:mcScreenIn .32s cubic-bezier(.22,.8,.28,1) both}
+.mc-reveal{opacity:0;transform:translate3d(0,19px,0)}
+.mc-reveal.mc-revealed{animation:mcRevealIn .54s cubic-bezier(.22,.78,.25,1) var(--mc-delay,0ms) both}
+.mc-hero-photo{animation:mcHeroBreath 9s ease-in-out infinite;will-change:transform}
+.mc-hero-stamp{animation:mcStampGlow 3.6s ease-in-out infinite}
+.mc-cart-bump .nav-icon{animation:mcCartBump .54s cubic-bezier(.2,.7,.3,1)}
+.mc-cart-fly{position:fixed;z-index:99;width:28px;height:28px;border:2px solid #fff7e8;border-radius:50%;background:#b87a53 center/cover;box-shadow:0 5px 13px #54321e65;display:grid;place-items:center;color:white;pointer-events:none;will-change:transform,opacity}
+.mc-cart-fly .ui-icon{width:17px;height:17px}
+.detail-backdrop{animation:mcModalIn .23s ease-out both}
+.detail-panel{animation:mcPanelIn .35s cubic-bezier(.22,.8,.28,1) both;transform-origin:center center}
+.btn,.mc-hero-button,.product-step,.category-scroller .pill,.mc-category-card,.mc-section-title button,.drawer-link,.burger,.lang button,.product-picture,.detail-close{transition:transform .18s cubic-bezier(.2,.7,.3,1),box-shadow .2s ease,filter .2s ease}
+.btn:active:not(:disabled),.mc-hero-button:active,.product-step:active,.category-scroller .pill:active,.mc-category-card:active,.mc-section-title button:active,.drawer-link:active,.burger:active,.lang button:active,.detail-close:active{transform:translateY(2px) scale(.97);box-shadow:inset 0 2px 5px #54321b24,0 1px 3px #54321b14}
+@media(prefers-reduced-motion:reduce){
+ .mc-screen-enter,.mc-reveal.mc-revealed,.mc-hero-photo,.mc-hero-stamp,.mc-cart-bump .nav-icon,.detail-backdrop,.detail-panel{animation:none!important}
+ .mc-reveal{opacity:1!important;transform:none!important}
+ .btn,.mc-hero-button,.product-step,.category-scroller .pill,.mc-category-card,.mc-section-title button,.drawer-link,.burger,.lang button,.product-picture,.detail-close{transition:none!important}
+}
