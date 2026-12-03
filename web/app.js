@@ -1,6 +1,6 @@
 const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
 const api=(window.SHIRONA_API||window.CARAMEL_API||'').replace(/\/$/,'');
-const state={screen:'home',lang:localStorage.getItem('shirona_lang')||'ru',branch:'branch_1',cart:{},products:[],profile:null,orders:[],instagram:'',branches:{branch_1:'Панжаб',branch_2:'Корасув'},ordersEnabled:false,category:'all'};
+const state={screen:'home',lang:localStorage.getItem('shirona_lang')||localStorage.getItem('caramel_lang')||'ru',branch:'branch_1',cart:{},products:[],profile:null,orders:[],instagram:'',branches:{branch_1:'Панжаб',branch_2:'Корасув'},ordersEnabled:false,category:'all'};
 const iconPaths={
  phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.09 5.18 2 2 0 0 1 5.08 3h3a2 2 0 0 1 2 1.72l.55 3a2 2 0 0 1-.57 1.74L8.2 11.3a16 16 0 0 0 4.5 4.5l1.84-1.86a2 2 0 0 1 1.74-.57l3 .55A2 2 0 0 1 22 16.92z"/>',
  home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
