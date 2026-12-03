@@ -1,2 +1,2 @@
-// Set the HTTPS address of the deployed Python backend; never put secrets here.
-window.SHIRONA_API = 'https://YOUR-BACKEND-HOST';
+// Public HTTPS API for Shirona on Bothost. Never store bot secrets in this file.
+window.SHIRONA_API = 'https://bot-1796326370-3314-tahirov-dd.bothost.tech';
