@@ -117,8 +117,16 @@ async def start(m:Message):
  u=m.from_user
  db.upsert_user({'id':u.id,'username':u.username or '','first_name':u.first_name or ''})
  await sheets.mirror(db.profile(u.id))
- kb=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text='🍰 Открыть Shirona',web_app=WebAppInfo(url=WEBAPP))]])
- await m.answer('🍰 <b>Добро пожаловать в Shirona!</b>\nДесерты, самовывоз и кешбэк 5%.',reply_markup=kb)
+ lang=(u.language_code or 'ru').lower().split('-')[0]
+ if lang not in ('ru','uz','tj'):lang='ru'
+ welcome={
+  'ru':('Добро пожаловать в Shirona Bakery!','Нажмите кнопку ниже.','Открыть Shirona'),
+  'uz':('Shirona Bakery’ga xush kelibsiz!','Quyidagi tugmani bosing.','Shirona’ni ochish'),
+  'tj':('Хуш омадед ба Shirona Bakery!','Тугмаи поёнро пахш кунед.','Кушодани Shirona')
+ }
+ title,prompt,button=welcome[lang]
+ kb=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text='🍰 '+button,web_app=WebAppInfo(url=WEBAPP))]])
+ await m.answer('🍰 <b>'+title+'</b>\n'+prompt,reply_markup=kb)
 
 async def health(req):return web.json_response({'ok':True,'service':'shirona','orders_enabled':ENABLE_ORDERS and all(ADMINS.values())})
 
