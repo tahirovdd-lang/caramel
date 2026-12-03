@@ -145,6 +145,7 @@ async def cors(req,handler):
 
 async def main():
  db.init()
+ logging.info('Shirona SQLite initialized at %s',db.DB)
  app=web.Application(middlewares=[cors],client_max_size=65536)
  app.add_routes([web.get('/api/health',health),web.get('/api/menu',menu),web.post('/api/profile',profile),web.post('/api/orders',history),web.post('/api/order',order),web.options('/{tail:.*}',health)])
  runner=web.AppRunner(app);await runner.setup();await web.TCPSite(runner,'0.0.0.0',PORT).start()

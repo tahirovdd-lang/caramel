@@ -1,7 +1,7 @@
 import json, os, sqlite3, threading, time
 from contextlib import contextmanager
 
-DB = os.getenv('DB_PATH','caramel.sqlite3')
+DB = os.path.abspath(os.path.expanduser(os.getenv('DB_PATH','/app/data/shirona.sqlite3')))
 LOCK = threading.RLock()
 BRANCHES = {'branch_1':'Панжаб','branch_2':'Корасув'}
 MENU = [
@@ -24,6 +24,7 @@ def conn():
   finally:c.close()
 
 def init():
+ os.makedirs(os.path.dirname(DB),exist_ok=True)
  with conn() as c:
   c.executescript("""CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, username TEXT, name TEXT, phone TEXT, lang TEXT DEFAULT 'ru', cashback INTEGER DEFAULT 0, created_at INTEGER);
 CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, branch TEXT NOT NULL, items TEXT NOT NULL, total INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'new', comment TEXT, phone TEXT, created_at INTEGER NOT NULL, cashback_awarded INTEGER NOT NULL DEFAULT 0);
