@@ -83,7 +83,7 @@ async def order(req):
  oid=db.create_order(u['id'],branch,normalized,total,phone,comment)
  await sheets.mirror(db.profile(u['id']))
  lines='\n'.join(f"• {x['name']} × {x['qty']} — {x['price']*x['qty']:,} сум" for x in normalized)
- message=f"🍰 <b>НОВЫЙ ЗАКАЗ CARAMEL #{oid}</b>\n🏪 {escape(db.BRANCHES[branch])}\n👤 {escape(u.get('first_name','Клиент'))} (ID {u['id']})\n📞 {escape(phone)}\n\n{escape(lines)}\n\n💰 <b>{total:,} сум</b>\n💬 {escape(comment)}\n🚶 Самовывоз"
+ message=f"🍰 <b>НОВЫЙ ЗАКАЗ SHIRONA #{oid}</b>\n🏪 {escape(db.BRANCHES[branch])}\n👤 {escape(u.get('first_name','Клиент'))} (ID {u['id']})\n📞 {escape(phone)}\n\n{escape(lines)}\n\n💰 <b>{total:,} сум</b>\n💬 {escape(comment)}\n🚶 Самовывоз"
  kb=buttons(oid,'new')
  delivered=0
  for admin in ADMINS[branch]|OWNERS:
@@ -117,10 +117,10 @@ async def start(m:Message):
  u=m.from_user
  db.upsert_user({'id':u.id,'username':u.username or '','first_name':u.first_name or ''})
  await sheets.mirror(db.profile(u.id))
- kb=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text='🍰 Открыть Caramel',web_app=WebAppInfo(url=WEBAPP))]])
- await m.answer('🍰 <b>Добро пожаловать в Caramel!</b>\nДесерты, самовывоз и кешбэк 5%.',reply_markup=kb)
+ kb=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text='🍰 Открыть Shirona',web_app=WebAppInfo(url=WEBAPP))]])
+ await m.answer('🍰 <b>Добро пожаловать в Shirona!</b>\nДесерты, самовывоз и кешбэк 5%.',reply_markup=kb)
 
-async def health(req):return web.json_response({'ok':True,'service':'caramel','orders_enabled':ENABLE_ORDERS and all(ADMINS.values())})
+async def health(req):return web.json_response({'ok':True,'service':'shirona','orders_enabled':ENABLE_ORDERS and all(ADMINS.values())})
 
 @web.middleware
 async def cors(req,handler):

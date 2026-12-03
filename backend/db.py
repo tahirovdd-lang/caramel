@@ -3,7 +3,7 @@ from contextlib import contextmanager
 
 DB = os.getenv('DB_PATH','caramel.sqlite3')
 LOCK = threading.RLock()
-BRANCHES = {'branch_1':'Филиал №1','branch_2':'Филиал №2'}
+BRANCHES = {'branch_1':'Панжаб','branch_2':'Корасув'}
 MENU = [
  {'id':'cake_1','category':'cakes','name':{'ru':'Торт шоколадный','uz':'Shokoladli tort','tj':'Торти шоколадӣ'},'price':65000,'emoji':'🍫'},
  {'id':'cake_2','category':'cakes','name':{'ru':'Чизкейк','uz':'Chizkeyk','tj':'Чизкейк'},'price':48000,'emoji':'🍰'},
