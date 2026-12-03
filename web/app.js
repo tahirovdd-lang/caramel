@@ -23,9 +23,6 @@ const iconPaths={
  chevron:'<path d="m9 18 6-6-6-6"/>'
 };
 const ico=(name,cls='')=>'<svg class="ui-icon '+cls+'" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(iconPaths[name]||iconPaths.about)+'</svg>';
-const YANDEX_ORG=branchMap('branch_1');
-const YANDEX_REVIEWS='https://yandex.uz/maps/?text=Shirona%20Cafe%20Bakery%20Samarkand';
-const YANDEX_ROUTE=branchMap('branch_1');
 const SHIRONA_BRANCHES={
 branch_1:{ru:'Панжаб',uz:'Panjab',tj:'Панҷаб',address:'ул. Ф. Махмудова, 187В, махаллинский сход граждан Юкори Хужасоат',phone:'+998902705424'},
 branch_2:{ru:'Корасув',uz:'Qorasuv',tj:'Қорасув',address:'массив Корасув, улица Ифтихор, 2Б',phone:'+998882705424'}};
@@ -33,6 +30,9 @@ const branchLabel=id=>SHIRONA_BRANCHES[id]?.[state.lang]||state.branches[id]||id
 const branchMap=id=>'https://yandex.uz/maps/?text='+encodeURIComponent('Shirona '+SHIRONA_BRANCHES[id].address+' Самарканд');
 const branchCard=id=>'<div class="shirona-branch"><strong>'+ico('map')+' '+branchLabel(id)+'</strong><p>'+SHIRONA_BRANCHES[id].address+'</p><a href="tel:'+SHIRONA_BRANCHES[id].phone+'">'+ico('phone')+' '+SHIRONA_BRANCHES[id].phone+'</a><a href="'+branchMap(id)+'" target="_blank" rel="noopener noreferrer">'+ti('route')+' '+ico('chevron')+'</a></div>';
 const branchSection=()=>'<section class="shirona-branches"><h2>'+({ru:'Наши филиалы',uz:'Filiallarimiz',tj:'Филиалҳои мо'}[state.lang])+'</h2>'+Object.keys(SHIRONA_BRANCHES).map(branchCard).join('')+'</section>';
+const YANDEX_ORG=branchMap('branch_1');
+const YANDEX_REVIEWS='https://yandex.uz/maps/?text=Shirona%20Cafe%20Bakery%20Samarkand';
+const YANDEX_ROUTE=branchMap('branch_1');
 const info={
  ru:{about:'О нас',legal:'Для юридических лиц',route:'Построить маршрут',reviews:'Отзывы на Яндекс Картах',location:'Наш адрес на карте',aboutTitle:'Shirona — сладкие моменты каждый день',aboutText:'Добро пожаловать в Shirona! Здесь вы можете выбрать десерты, оформить самовывоз и получать кешбэк с покупок.',legalTitle:'Для юридических лиц',legalText:'Для сотрудничества и корпоративных заказов напишите на нашу электронную почту.',soon:'Информация появится позже',links:'Полезные ссылки',followInstagram:'Подписывайтесь на наш Instagram'},
  uz:{about:'Biz haqimizda',legal:'Yuridik shaxslar uchun',route:'Yo‘nalish qurish',reviews:'Yandex Xaritalardagi sharhlar',location:'Xaritadagi manzilimiz',aboutTitle:'Shirona — har kuni shirin lahzalar',aboutText:'Shironaga xush kelibsiz! Shirinliklarni tanlang, olib ketish uchun buyurtma bering va keshbek oling.',legalTitle:'Yuridik shaxslar uchun',legalText:'Hamkorlik va korporativ buyurtmalar uchun elektron pochtamizga yozing.',soon:'Ma’lumot keyinroq qo‘shiladi',links:'Foydali havolalar',followInstagram:'Instagram sahifamizga obuna bo‘ling'},
