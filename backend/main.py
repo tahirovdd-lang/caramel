@@ -53,10 +53,10 @@ async def profile(req):
  db.upsert_user(u,lang=p.get('lang',''))
  person=db.profile(u['id'])
  await sheets.mirror(person)
- return web.json_response({'user':person,'branches':db.BRANCHES,'instagram':os.getenv('INSTAGRAM_URL',''), 'orders_enabled':(ENABLE_ORDERS and all(ADMINS.values())) or (TEST_ORDERS and u['id'] in OWNERS), 'test_mode':TEST_ORDERS and u['id'] in OWNERS,'admin':u['id'] in OWNERS or any(u['id'] in a for a in ADMINS.values())})
+ return web.json_response({'user':person,'branches':db.BRANCHES,'instagram':os.getenv('INSTAGRAM_URL',''), 'orders_enabled':(ENABLE_ORDERS and all(ADMINS.values()) and bool(db.catalog())) or (TEST_ORDERS and u['id'] in OWNERS), 'test_mode':TEST_ORDERS and u['id'] in OWNERS,'admin':u['id'] in OWNERS or any(u['id'] in a for a in ADMINS.values())})
 
 async def menu(req):
- return web.json_response({'products':db.catalog() or db.MENU,'demo':not bool(db.catalog()),'promos':db.promos(),'orders_enabled':ENABLE_ORDERS and all(ADMINS.values())})
+ return web.json_response({'products':db.catalog() or db.MENU,'demo':not bool(db.catalog()),'promos':db.promos(),'orders_enabled':ENABLE_ORDERS and all(ADMINS.values()) and bool(db.catalog())})
 
 async def rewards(req):
  p,u=await payload(req)
@@ -95,7 +95,7 @@ async def history(req):
 
 async def order(req):
  p,u=await payload(req)
- production=ENABLE_ORDERS and all(ADMINS.values())
+ production=ENABLE_ORDERS and all(ADMINS.values()) and bool(db.catalog())
  owner_test=TEST_ORDERS and u['id'] in OWNERS
  if not production and not owner_test:raise web.HTTPServiceUnavailable(text='Приём заказов пока не открыт')
  branch=p.get('branch')
@@ -170,7 +170,7 @@ async def start(m:Message):
  kb=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text='🍰 '+button,web_app=WebAppInfo(url=WEBAPP))]])
  await m.answer('🍰 <b>'+title+'</b>\n'+prompt,reply_markup=kb)
 
-async def health(req):return web.json_response({'ok':True,'service':'shirona','orders_enabled':ENABLE_ORDERS and all(ADMINS.values()),'test_mode_enabled':TEST_ORDERS})
+async def health(req):return web.json_response({'ok':True,'service':'shirona','orders_enabled':ENABLE_ORDERS and all(ADMINS.values()) and bool(db.catalog()),'test_mode_enabled':TEST_ORDERS})
 
 @web.middleware
 async def cors(req,handler):
