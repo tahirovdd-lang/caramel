@@ -1,4 +1,7 @@
 import asyncio, hashlib, hmac, json, logging, os, re, time
+from pathlib import Path
+from datetime import datetime, timezone
+import sqlite3
 from urllib.parse import parse_qsl, urlparse
 from html import escape
 from aiohttp import web
@@ -143,6 +146,22 @@ async def cors(req,handler):
  response.headers['Access-Control-Allow-Methods']='GET,POST,OPTIONS'
  return response
 
+async def backup_loop():
+ backup_dir=Path(os.getenv('BACKUP_DIR','/app/data/backups'))
+ while True:
+  try:
+   backup_dir.mkdir(parents=True,exist_ok=True)
+   target=backup_dir / ('shirona-'+datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')+'.sqlite3')
+   def backup():
+    with sqlite3.connect(db.DB) as source, sqlite3.connect(str(target)) as destination:
+     source.backup(destination)
+   await asyncio.to_thread(backup)
+   backups=sorted(backup_dir.glob('shirona-*.sqlite3'),reverse=True)
+   for old in backups[14:]:old.unlink()
+   logging.info('SQLite backup created: %s',target)
+  except Exception:logging.exception('SQLite backup failed')
+  await asyncio.sleep(86400)
+
 async def main():
  db.init()
  logging.info('Shirona SQLite initialized at %s',db.DB)
@@ -150,11 +169,13 @@ async def main():
  app.add_routes([web.get('/api/health',health),web.get('/api/menu',menu),web.post('/api/profile',profile),web.post('/api/orders',history),web.post('/api/order',order),web.options('/{tail:.*}',health)])
  runner=web.AppRunner(app);await runner.setup();await web.TCPSite(runner,'0.0.0.0',PORT).start()
  sync_task=asyncio.create_task(sheets.periodic_sync())
+ backup_task=asyncio.create_task(backup_loop())
  try:
   await sheets.mirror()
   await DP.start_polling(BOT)
  finally:
   sync_task.cancel()
-  await asyncio.gather(sync_task,return_exceptions=True)
+  backup_task.cancel()
+  await asyncio.gather(sync_task,backup_task,return_exceptions=True)
   await runner.cleanup();await BOT.session.close()
 if __name__=='__main__':asyncio.run(main())
