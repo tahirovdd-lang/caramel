@@ -16,6 +16,7 @@ TOKEN=os.environ['BOT_TOKEN']
 WEBAPP=os.environ['WEBAPP_URL']
 PORT=int(os.getenv('PORT','3000'))
 ENABLE_ORDERS=os.getenv('ENABLE_ORDERS','false').lower()=='true'
+TEST_ORDERS=os.getenv('SHIRONA_TEST_ORDERS','false').lower()=='true'
 BOT=Bot(TOKEN,default=DefaultBotProperties(parse_mode='HTML'))
 DP=Dispatcher()
 
@@ -52,7 +53,7 @@ async def profile(req):
  db.upsert_user(u,lang=p.get('lang',''))
  person=db.profile(u['id'])
  await sheets.mirror(person)
- return web.json_response({'user':person,'branches':db.BRANCHES,'instagram':os.getenv('INSTAGRAM_URL','')})
+ return web.json_response({'user':person,'branches':db.BRANCHES,'instagram':os.getenv('INSTAGRAM_URL',''), 'orders_enabled':(ENABLE_ORDERS and all(ADMINS.values())) or (TEST_ORDERS and u['id'] in OWNERS), 'test_mode':TEST_ORDERS and u['id'] in OWNERS})
 
 async def menu(req):
  return web.json_response({'products':db.MENU,'demo':True,'orders_enabled':ENABLE_ORDERS and all(ADMINS.values())})
@@ -62,9 +63,10 @@ async def history(req):
  return web.json_response({'orders':db.orders(u['id'])})
 
 async def order(req):
- if not ENABLE_ORDERS:raise web.HTTPServiceUnavailable(text='Приём заказов пока не открыт')
- if not all(ADMINS.values()):raise web.HTTPServiceUnavailable(text='Администраторы филиалов ещё не подключены')
  p,u=await payload(req)
+ production=ENABLE_ORDERS and all(ADMINS.values())
+ owner_test=TEST_ORDERS and u['id'] in OWNERS
+ if not production and not owner_test:raise web.HTTPServiceUnavailable(text='Приём заказов пока не открыт')
  branch=p.get('branch')
  if branch not in db.BRANCHES:raise web.HTTPBadRequest(text='Выберите филиал')
  phone=str(p.get('phone','')).strip()
@@ -86,7 +88,7 @@ async def order(req):
  oid=db.create_order(u['id'],branch,normalized,total,phone,comment)
  await sheets.mirror(db.profile(u['id']))
  lines='\n'.join(f"• {x['name']} × {x['qty']} — {x['price']*x['qty']:,} сум" for x in normalized)
- message=f"🍰 <b>НОВЫЙ ЗАКАЗ SHIRONA #{oid}</b>\n🏪 {escape(db.BRANCHES[branch])}\n👤 {escape(u.get('first_name','Клиент'))} (ID {u['id']})\n📞 {escape(phone)}\n\n{escape(lines)}\n\n💰 <b>{total:,} сум</b>\n💬 {escape(comment)}\n🚶 Самовывоз"
+ message=f"🍰 <b>{'ТЕСТОВЫЙ ЗАКАЗ' if owner_test and not production else 'НОВЫЙ ЗАКАЗ'} SHIRONA #{oid}</b>\n🏪 {escape(db.BRANCHES[branch])}\n👤 {escape(u.get('first_name','Клиент'))} (ID {u['id']})\n📞 {escape(phone)}\n\n{escape(lines)}\n\n💰 <b>{total:,} сум</b>\n💬 {escape(comment)}\n🚶 Самовывоз"
  kb=buttons(oid,'new')
  delivered=0
  for admin in ADMINS[branch]|OWNERS:
@@ -131,7 +133,7 @@ async def start(m:Message):
  kb=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text='🍰 '+button,web_app=WebAppInfo(url=WEBAPP))]])
  await m.answer('🍰 <b>'+title+'</b>\n'+prompt,reply_markup=kb)
 
-async def health(req):return web.json_response({'ok':True,'service':'shirona','orders_enabled':ENABLE_ORDERS and all(ADMINS.values())})
+async def health(req):return web.json_response({'ok':True,'service':'shirona','orders_enabled':ENABLE_ORDERS and all(ADMINS.values()),'test_mode_enabled':TEST_ORDERS})
 
 @web.middleware
 async def cors(req,handler):

@@ -88,7 +88,7 @@ function animateCartAdd(source){
 const toast=s=>{const e=document.getElementById('toast');e.textContent=s;e.style.display='block';setTimeout(()=>e.style.display='none',3300);};
 const xhr=async(path,data)=>{if(!tg?.initData)throw Error('Telegram auth required');const response=await fetch(api+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({init_data:tg.initData,lang:state.lang,...data})});if(!response.ok)throw Error(await response.text());return response.json();};
 const getMenu=async()=>{try{const r=await fetch(api+'/api/menu');if(!r.ok)throw Error();const x=await r.json();state.products=x.products||[];state.ordersEnabled=!!x.orders_enabled;}catch{state.products=[];state.ordersEnabled=false;}};
-const profile=async()=>{try{const x=await xhr('/api/profile',{});state.profile=x.user;state.branches={branch_1:'Панжаб',branch_2:'Корасув'};state.instagram=x.instagram||'';}catch{}};
+const profile=async()=>{try{const x=await xhr('/api/profile',{});state.profile=x.user;state.branches={branch_1:'Панжаб',branch_2:'Корасув'};state.instagram=x.instagram||'';state.ordersEnabled=!!x.orders_enabled;}catch{}};
 const getOrders=async()=>{try{const x=await xhr('/api/orders',{});state.orders=x.orders||[];}catch{state.orders=[];}};
 const qty=id=>state.cart[id]||0;
 const cartRows=()=>state.products.filter(p=>qty(p.id));
