@@ -81,7 +81,7 @@ async def cake_request(req):
  db.upsert_user(u,phone=phone,lang=p.get('lang',''))
  rid=db.cake_request(u['id'],branch,phone,weight,filling,design,inscription,pickup,reference)
  await sheets.mirror(db.profile(u['id']))
- message=f'🎂 <b>ЗАЯВКА НА ТОРТ #{rid}</b>\n🏪 {escape(db.BRANCHES[branch])}\n👤 {escape(u.get("first_name","Клиент"))} · {u["id"]}\n📞 {escape(phone)}\n⚖️ {escape(weight)}\n🍓 {escape(filling)}\n🎨 {escape(design)}\n✍️ {escape(inscription)}\n📅 {escape(pickup)}\n🖼 {escape(reference)}\n\nТребует подтверждения цены и возможности изготовления.'
+ message=(f"🎂 <b>ЗАЯВКА НА ТОРТ #{rid}</b>\n🏪 {escape(db.BRANCHES[branch])}\n👤 {escape(u.get('first_name','Клиент'))} · {u['id']}\n📞 {escape(phone)}\n⚖️ {escape(weight)}\n🍓 {escape(filling)}\n🎨 {escape(design)}\n✍️ {escape(inscription)}\n📅 {escape(pickup)}\n🖼 {escape(reference)}\n\nТребует подтверждения цены и возможности изготовления.")
  delivered=0
  for admin in OWNERS|ADMINS[branch]:
   try:await BOT.send_message(admin,message);delivered+=1
@@ -125,7 +125,7 @@ async def order(req):
  oid=db.create_order(u['id'],branch,normalized,total,phone,comment,pickup_at)
  await sheets.mirror(db.profile(u['id']))
  lines='\n'.join(f"• {x['name']} × {x['qty']} — {x['price']*x['qty']:,} сум" for x in normalized)
- message=f"🍰 <b>{'ТЕСТОВЫЙ ЗАКАЗ' if owner_test and not production else 'НОВЫЙ ЗАКАЗ'} SHIRONA #{oid}</b>\n🏪 {escape(db.BRANCHES[branch])}\n👤 {escape(u.get('first_name','Клиент'))} (ID {u['id']})\n📞 {escape(phone)}\n\n{escape(lines)}\n\n💰 <b>{total:,} сум</b>\n💬 {escape(comment)}\n🚶 Самовывоз'+(f'\n🕒 {escape(pickup_at)}' if pickup_at else '')"
+ message=f"🍰 <b>{'ТЕСТОВЫЙ ЗАКАЗ' if owner_test and not production else 'НОВЫЙ ЗАКАЗ'} SHIRONA #{oid}</b>\n🏪 {escape(db.BRANCHES[branch])}\n👤 {escape(u.get('first_name','Клиент'))} (ID {u['id']})\n📞 {escape(phone)}\n\n{escape(lines)}\n\n💰 <b>{total:,} сум</b>\n💬 {escape(comment)}\n🚶 Самовывоз"+(f"\n🕒 {escape(pickup_at)}" if pickup_at else "")
  kb=buttons(oid,'new')
  delivered=0
  for admin in ADMINS[branch]|OWNERS:
