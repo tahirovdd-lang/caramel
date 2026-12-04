@@ -1,18 +1,10 @@
 const tg=window.Telegram?.WebApp;
-// Telegram normally starts inline-keyboard Mini Apps in a half-height sheet.
-// Ask for maximum available height immediately, then request native fullscreen
-// where supported (Telegram iOS / Android recent versions).
-function maximizeShirona(){
- if(!tg)return;
- try{tg.expand();}catch(e){console.warn('Telegram expand:',e);}
- try{if(typeof tg.requestFullscreen==='function'&&!tg.isFullscreen)tg.requestFullscreen();}catch(e){console.warn('Telegram fullscreen:',e);}
-}
+// Keep Telegram Mini App startup compatible with iOS and Android.
+// Native fullscreen is intentionally not requested: on some Telegram clients
+// it interrupts the WebView and prevents the menu from initializing.
 if(tg){
- try{tg.ready();}catch(e){}
- maximizeShirona();
- try{tg.onEvent('viewportChanged',({isStateStable}={})=>{if(isStateStable&&!tg.isExpanded)tg.expand();});}catch(e){}
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)maximizeShirona();});
- window.addEventListener('pageshow',maximizeShirona);
+ try{tg.ready();tg.expand();}catch(e){console.warn('Telegram viewport:',e);}
+ try{tg.onEvent('viewportChanged',()=>{if(!tg.isExpanded)tg.expand();});}catch(e){}
 }
 
 const api=(window.SHIRONA_API||window.CARAMEL_API||'').replace(/\/$/,'');
@@ -154,11 +146,11 @@ const select=document.getElementById('branch');if(select)select.onchange=e=>{sta
 const checkout=document.getElementById('checkout');if(checkout)checkout.onclick=sendOrder;
 const cakeSubmit=document.getElementById('cake-submit');if(cakeSubmit)cakeSubmit.onclick=sendCakeRequest;
 }
-async function open(page){if(state.screen==='admin'&&page!=='admin')window.shironaFeatures?.stopScan?.();state.screen=page;if(page==='admin'&&state.admin)await window.shironaFeatures?.loadAdmin();if(page==='admin'&&!state.admin&&Number(tg?.initDataUnsafe?.user?.id)!==6013591658){state.screen='home';}if(page==='profile'){await profile();await getRewards();await window.shironaFeatures?.loadProfile();}if(page==='orders')await getOrders();render();}
+async function open(page){if(state.screen==='admin'&&page!=='admin')window.shironaFeatures?.stopScan?.();state.screen=page;if(page==='admin'&&(state.admin||Number(tg?.initDataUnsafe?.user?.id)===6013591658))await window.shironaFeatures?.loadAdmin();if(page==='admin'&&!state.admin&&Number(tg?.initDataUnsafe?.user?.id)!==6013591658){state.screen='home';}if(page==='profile'){await profile();await getRewards();await window.shironaFeatures?.loadProfile();}if(page==='orders')await getOrders();render();}
 async function sendCakeRequest(){const b=document.getElementById('cake-submit');b.disabled=true;try{const data={branch:document.getElementById('cake-branch').value,phone:document.getElementById('cake-phone').value,weight:document.getElementById('cake-weight').value,filling:document.getElementById('cake-filling').value,design:document.getElementById('cake-design').value,inscription:document.getElementById('cake-inscription').value,reference_url:document.getElementById('cake-reference').value,pickup_at:document.getElementById('cake-date').value};const x=await xhr('/api/cake-request',data);toast(({ru:'Заявка отправлена #',uz:'So‘rov yuborildi #',tj:'Дархост фиристода шуд #'})[state.lang]+x.request_id);await open('home');}catch(e){toast(tr('error')+': '+e.message);b.disabled=false;}}
 async function sendOrder(){if(!state.ordersEnabled||!cartRows().length)return;const phone=document.getElementById('phone').value;const comment=document.getElementById('comment').value;const branch=document.getElementById('branch').value;const btn=document.getElementById('checkout');btn.disabled=true;try{const r=await xhr('/api/order',{branch,phone,comment,pickup_at:document.getElementById('pickup-at')?.value||'',items:cartRows().map(p=>({id:p.id,qty:qty(p.id)}))});state.cart={};toast(tr('saved')+' #'+r.order_id+(r.admin_notified?'':' — '+tr('notconnected')));await open('orders');}catch(e){toast(tr('error')+': '+e.message);btn.disabled=false;}}
 document.getElementById('detail-root')?.addEventListener('click',e=>{if(e.target.classList.contains('detail-backdrop'))e.target.remove();});
 document.getElementById('burger').onclick=()=>setDrawer(!drawer().classList.contains('open'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){setDrawer(false);document.querySelector('.detail-backdrop')?.remove();}});
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{state.lang=b.dataset.lang;localStorage.setItem('shirona_lang',state.lang);render();}));
-(async()=>{await getMenu();await profile();render();})();
+(async()=>{try{render();}catch(e){console.error('Initial Shirona render:',e);}await Promise.allSettled([getMenu(),profile()]);try{render();}catch(e){console.error('Shirona render:',e);}})();
