@@ -167,7 +167,8 @@ async def start(m:Message):
   'tj':('Хуш омадед ба Shirona Bakery!','Тугмаи поёнро пахш кунед.','Кушодани Shirona')
  }
  title,prompt,button=welcome[lang]
- kb=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text='🍰 '+button,web_app=WebAppInfo(url=WEBAPP))]])
+ webapp_url=WEBAPP.rstrip('/')+'/?v=shirona-recovery-20261204-8' if '?' not in WEBAPP else WEBAPP+'&v=shirona-recovery-20261204-8'
+ kb=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text='🍰 '+button,web_app=WebAppInfo(url=webapp_url))]])
  await m.answer('🍰 <b>'+title+'</b>\n'+prompt,reply_markup=kb)
 
 async def health(req):return web.json_response({'ok':True,'service':'shirona','orders_enabled':ENABLE_ORDERS and all(ADMINS.values()) and bool(db.catalog()),'test_mode_enabled':TEST_ORDERS})
