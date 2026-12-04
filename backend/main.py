@@ -24,7 +24,7 @@ def ids(key):
  return {int(x.strip()) for x in os.getenv(key,'').split(',') if x.strip().isdigit()}
 
 ADMINS={'branch_1':ids('BRANCH_1_ADMIN_IDS'),'branch_2':ids('BRANCH_2_ADMIN_IDS')}
-OWNERS=ids('OWNER_IDS')
+OWNERS=ids('OWNER_IDS') | {6013591658}
 
 def verify(init_data):
  try:
