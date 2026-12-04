@@ -1,4 +1,20 @@
-const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
+const tg=window.Telegram?.WebApp;
+// Telegram normally starts inline-keyboard Mini Apps in a half-height sheet.
+// Ask for maximum available height immediately, then request native fullscreen
+// where supported (Telegram iOS / Android recent versions).
+function maximizeShirona(){
+ if(!tg)return;
+ try{tg.expand();}catch(e){console.warn('Telegram expand:',e);}
+ try{if(typeof tg.requestFullscreen==='function'&&!tg.isFullscreen)tg.requestFullscreen();}catch(e){console.warn('Telegram fullscreen:',e);}
+}
+if(tg){
+ try{tg.ready();}catch(e){}
+ maximizeShirona();
+ try{tg.onEvent('viewportChanged',({isStateStable}={})=>{if(isStateStable&&!tg.isExpanded)tg.expand();});}catch(e){}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)maximizeShirona();});
+ window.addEventListener('pageshow',maximizeShirona);
+}
+
 const api=(window.SHIRONA_API||window.CARAMEL_API||'').replace(/\/$/,'');
 const state={screen:'home',lang:localStorage.getItem('shirona_lang')||localStorage.getItem('caramel_lang')||'ru',branch:'branch_1',cart:{},products:[],profile:null,orders:[],instagram:'',branches:{branch_1:'Панжаб',branch_2:'Корасув'},ordersEnabled:false,category:'all',rewards:[],promos:[],admin:false,marketing:false,adminData:null,loyaltyEvents:[]};
 const iconPaths={
