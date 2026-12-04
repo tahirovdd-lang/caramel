@@ -32,6 +32,13 @@ CREATE TABLE IF NOT EXISTS ledger(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id 
 CREATE TABLE IF NOT EXISTS cake_requests(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, branch TEXT NOT NULL, phone TEXT NOT NULL, weight TEXT NOT NULL, filling TEXT, design TEXT, inscription TEXT, pickup_at TEXT NOT NULL, reference_url TEXT, status TEXT NOT NULL DEFAULT 'new', created_at INTEGER NOT NULL);""")
   columns={r[1] for r in c.execute('PRAGMA table_info(orders)')}
   if 'pickup_at' not in columns:c.execute('ALTER TABLE orders ADD COLUMN pickup_at TEXT')
+  c.executescript('''CREATE TABLE IF NOT EXISTS catalog(id TEXT PRIMARY KEY, category TEXT NOT NULL, name_ru TEXT NOT NULL, name_uz TEXT, name_tj TEXT, price INTEGER NOT NULL, image_url TEXT, ingredients TEXT, weight TEXT, is_new INTEGER DEFAULT 0, is_hit INTEGER DEFAULT 0, active INTEGER DEFAULT 1, updated_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS loyalty_events(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, amount INTEGER NOT NULL, kind TEXT NOT NULL, note TEXT, created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS qr_sessions(token TEXT PRIMARY KEY, user_id INTEGER NOT NULL, expires_at INTEGER NOT NULL, used_at INTEGER);
+CREATE TABLE IF NOT EXISTS promos(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, description TEXT, active INTEGER DEFAULT 1, created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS marketing_optin(user_id INTEGER PRIMARY KEY, enabled INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS birthday_info(user_id INTEGER PRIMARY KEY, birthday TEXT);
+CREATE TABLE IF NOT EXISTS birthday_gifts(user_id INTEGER NOT NULL, year INTEGER NOT NULL, PRIMARY KEY(user_id,year));''')
 
 def upsert_user(user,phone='',lang=''):
  with conn() as c:
@@ -84,3 +91,15 @@ def cake_request(uid,branch,phone,weight,filling,design,inscription,pickup_at,re
 def cashback_history(uid):
  with conn() as c:
   return [dict(r) for r in c.execute('SELECT order_id,amount,created_at FROM ledger WHERE user_id=? ORDER BY id DESC LIMIT 50',(uid,))]
+
+
+def catalog():
+ with conn() as c:
+  rows=[dict(x) for x in c.execute('SELECT * FROM catalog WHERE active=1 ORDER BY category,name_ru')]
+ return [{'id':r['id'],'category':r['category'],'name':{'ru':r['name_ru'],'uz':r['name_uz'] or r['name_ru'],'tj':r['name_tj'] or r['name_ru']},'price':r['price'],'image_url':r['image_url'] or '','ingredients':r['ingredients'] or '','weight':r['weight'] or '','is_new':bool(r['is_new']),'is_hit':bool(r['is_hit'])} for r in rows]
+
+def promos():
+ with conn() as c:return [dict(r) for r in c.execute('SELECT * FROM promos WHERE active=1 ORDER BY id DESC LIMIT 20')]
+
+def loyalty(uid):
+ with conn() as c:return [dict(r) for r in c.execute('SELECT * FROM loyalty_events WHERE user_id=? ORDER BY id DESC LIMIT 50',(uid,))]
