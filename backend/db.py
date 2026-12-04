@@ -28,7 +28,10 @@ def init():
  with conn() as c:
   c.executescript("""CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, username TEXT, name TEXT, phone TEXT, lang TEXT DEFAULT 'ru', cashback INTEGER DEFAULT 0, created_at INTEGER);
 CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, branch TEXT NOT NULL, items TEXT NOT NULL, total INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'new', comment TEXT, phone TEXT, created_at INTEGER NOT NULL, cashback_awarded INTEGER NOT NULL DEFAULT 0);
-CREATE TABLE IF NOT EXISTS ledger(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER, order_id INTEGER UNIQUE, amount INTEGER, created_at INTEGER);""")
+CREATE TABLE IF NOT EXISTS ledger(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER, order_id INTEGER UNIQUE, amount INTEGER, created_at INTEGER);
+CREATE TABLE IF NOT EXISTS cake_requests(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, branch TEXT NOT NULL, phone TEXT NOT NULL, weight TEXT NOT NULL, filling TEXT, design TEXT, inscription TEXT, pickup_at TEXT NOT NULL, reference_url TEXT, status TEXT NOT NULL DEFAULT 'new', created_at INTEGER NOT NULL);""")
+  columns={r[1] for r in c.execute('PRAGMA table_info(orders)')}
+  if 'pickup_at' not in columns:c.execute('ALTER TABLE orders ADD COLUMN pickup_at TEXT')
 
 def upsert_user(user,phone='',lang=''):
  with conn() as c:
@@ -46,9 +49,9 @@ def orders(uid):
  with conn() as c:
   return [dict(r) for r in c.execute('SELECT * FROM orders WHERE user_id=? ORDER BY id DESC LIMIT 50',(uid,))]
 
-def create_order(uid,branch,items,total,phone,comment):
+def create_order(uid,branch,items,total,phone,comment,pickup_at=''):
  with conn() as c:
-  cur=c.execute('INSERT INTO orders(user_id,branch,items,total,phone,comment,created_at) VALUES(?,?,?,?,?,?,?)',(uid,branch,json.dumps(items,ensure_ascii=False),total,phone,comment,int(time.time())))
+  cur=c.execute('INSERT INTO orders(user_id,branch,items,total,phone,comment,created_at,pickup_at) VALUES(?,?,?,?,?,?,?,?)',(uid,branch,json.dumps(items,ensure_ascii=False),total,phone,comment,int(time.time()),pickup_at))
   return cur.lastrowid
 
 def get_order(oid):
@@ -71,3 +74,13 @@ def set_status(oid,status):
    c.execute('INSERT INTO ledger(user_id,order_id,amount,created_at) VALUES(?,?,?,?)',(r['user_id'],oid,bonus,int(time.time())))
    c.execute('UPDATE orders SET cashback_awarded=1 WHERE id=?',(oid,))
   return r['user_id'],bonus
+
+
+def cake_request(uid,branch,phone,weight,filling,design,inscription,pickup_at,reference_url):
+ with conn() as c:
+  cur=c.execute('INSERT INTO cake_requests(user_id,branch,phone,weight,filling,design,inscription,pickup_at,reference_url,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)',(uid,branch,phone,weight,filling,design,inscription,pickup_at,reference_url,int(time.time())))
+  return cur.lastrowid
+
+def cashback_history(uid):
+ with conn() as c:
+  return [dict(r) for r in c.execute('SELECT order_id,amount,created_at FROM ledger WHERE user_id=? ORDER BY id DESC LIMIT 50',(uid,))]

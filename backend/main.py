@@ -58,6 +58,37 @@ async def profile(req):
 async def menu(req):
  return web.json_response({'products':db.MENU,'demo':True,'orders_enabled':ENABLE_ORDERS and all(ADMINS.values())})
 
+async def rewards(req):
+ p,u=await payload(req)
+ return web.json_response({'entries':db.cashback_history(u['id'])})
+
+async def cake_request(req):
+ p,u=await payload(req)
+ branch=str(p.get('branch',''))
+ if branch not in db.BRANCHES:raise web.HTTPBadRequest(text='Выберите филиал')
+ phone=str(p.get('phone','')).strip()
+ if not re.fullmatch(r'\+?[0-9 ()-]{9,22}',phone):raise web.HTTPBadRequest(text='Укажите телефон')
+ weight=str(p.get('weight','')).strip()[:40]
+ pickup=str(p.get('pickup_at','')).strip()
+ try:
+  pickup_dt=datetime.fromisoformat(pickup)
+  if not datetime.now().replace(tzinfo=None)<pickup_dt<datetime.now().replace(tzinfo=None)+__import__('datetime').timedelta(days=90):raise ValueError()
+ except ValueError:raise web.HTTPBadRequest(text='Укажите будущую дату до 90 дней')
+ if not weight:raise web.HTTPBadRequest(text='Укажите вес торта')
+ filling=str(p.get('filling',''))[:150];design=str(p.get('design',''))[:500];inscription=str(p.get('inscription',''))[:120]
+ reference=str(p.get('reference_url','')).strip()[:500]
+ if reference and not re.fullmatch(r'https://[^\s]+',reference):raise web.HTTPBadRequest(text='Укажите ссылку https:// на фото')
+ db.upsert_user(u,phone=phone,lang=p.get('lang',''))
+ rid=db.cake_request(u['id'],branch,phone,weight,filling,design,inscription,pickup,reference)
+ await sheets.mirror(db.profile(u['id']))
+ message=f'🎂 <b>ЗАЯВКА НА ТОРТ #{rid}</b>\n🏪 {escape(db.BRANCHES[branch])}\n👤 {escape(u.get("first_name","Клиент"))} · {u["id"]}\n📞 {escape(phone)}\n⚖️ {escape(weight)}\n🍓 {escape(filling)}\n🎨 {escape(design)}\n✍️ {escape(inscription)}\n📅 {escape(pickup)}\n🖼 {escape(reference)}\n\nТребует подтверждения цены и возможности изготовления.'
+ delivered=0
+ for admin in OWNERS|ADMINS[branch]:
+  try:await BOT.send_message(admin,message);delivered+=1
+  except Exception:logging.exception('Cannot notify cake admin %s',admin)
+ if not delivered:raise web.HTTPServiceUnavailable(text='Администратор недоступен, свяжитесь с филиалом')
+ return web.json_response({'ok':True,'request_id':rid,'admin_notified':True})
+
 async def history(req):
  p,u=await payload(req)
  return web.json_response({'orders':db.orders(u['id'])})
@@ -84,11 +115,17 @@ async def order(req):
   total+=item['price']*qty
  if total>100000000:raise web.HTTPBadRequest(text='Total too high')
  comment=str(p.get('comment',''))[:500]
+ pickup_at=str(p.get('pickup_at','')).strip()[:25]
+ if pickup_at:
+  try:
+   dt=datetime.fromisoformat(pickup_at)
+   if not datetime.now().replace(tzinfo=None)<dt<datetime.now().replace(tzinfo=None)+__import__('datetime').timedelta(days=30):raise ValueError()
+  except ValueError:raise web.HTTPBadRequest(text='Некорректное время самовывоза')
  db.upsert_user(u,phone=phone,lang=p.get('lang',''))
- oid=db.create_order(u['id'],branch,normalized,total,phone,comment)
+ oid=db.create_order(u['id'],branch,normalized,total,phone,comment,pickup_at)
  await sheets.mirror(db.profile(u['id']))
  lines='\n'.join(f"• {x['name']} × {x['qty']} — {x['price']*x['qty']:,} сум" for x in normalized)
- message=f"🍰 <b>{'ТЕСТОВЫЙ ЗАКАЗ' if owner_test and not production else 'НОВЫЙ ЗАКАЗ'} SHIRONA #{oid}</b>\n🏪 {escape(db.BRANCHES[branch])}\n👤 {escape(u.get('first_name','Клиент'))} (ID {u['id']})\n📞 {escape(phone)}\n\n{escape(lines)}\n\n💰 <b>{total:,} сум</b>\n💬 {escape(comment)}\n🚶 Самовывоз"
+ message=f"🍰 <b>{'ТЕСТОВЫЙ ЗАКАЗ' if owner_test and not production else 'НОВЫЙ ЗАКАЗ'} SHIRONA #{oid}</b>\n🏪 {escape(db.BRANCHES[branch])}\n👤 {escape(u.get('first_name','Клиент'))} (ID {u['id']})\n📞 {escape(phone)}\n\n{escape(lines)}\n\n💰 <b>{total:,} сум</b>\n💬 {escape(comment)}\n🚶 Самовывоз'+(f'\n🕒 {escape(pickup_at)}' if pickup_at else '')"
  kb=buttons(oid,'new')
  delivered=0
  for admin in ADMINS[branch]|OWNERS:
@@ -168,7 +205,7 @@ async def main():
  db.init()
  logging.info('Shirona SQLite initialized at %s',db.DB)
  app=web.Application(middlewares=[cors],client_max_size=65536)
- app.add_routes([web.get('/api/health',health),web.get('/api/menu',menu),web.post('/api/profile',profile),web.post('/api/orders',history),web.post('/api/order',order),web.options('/{tail:.*}',health)])
+ app.add_routes([web.get('/api/health',health),web.get('/api/menu',menu),web.post('/api/profile',profile),web.post('/api/orders',history),web.post('/api/rewards',rewards),web.post('/api/cake-request',cake_request),web.post('/api/order',order),web.options('/{tail:.*}',health)])
  runner=web.AppRunner(app);await runner.setup();await web.TCPSite(runner,'0.0.0.0',PORT).start()
  sync_task=asyncio.create_task(sheets.periodic_sync())
  backup_task=asyncio.create_task(backup_loop())
