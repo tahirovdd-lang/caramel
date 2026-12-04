@@ -149,6 +149,12 @@ async def main():
  app=web.Application(middlewares=[cors],client_max_size=65536)
  app.add_routes([web.get('/api/health',health),web.get('/api/menu',menu),web.post('/api/profile',profile),web.post('/api/orders',history),web.post('/api/order',order),web.options('/{tail:.*}',health)])
  runner=web.AppRunner(app);await runner.setup();await web.TCPSite(runner,'0.0.0.0',PORT).start()
- try:await DP.start_polling(BOT)
- finally:await runner.cleanup();await BOT.session.close()
+ sync_task=asyncio.create_task(sheets.periodic_sync())
+ try:
+  await sheets.mirror()
+  await DP.start_polling(BOT)
+ finally:
+  sync_task.cancel()
+  await asyncio.gather(sync_task,return_exceptions=True)
+  await runner.cleanup();await BOT.session.close()
 if __name__=='__main__':asyncio.run(main())
