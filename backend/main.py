@@ -9,7 +9,7 @@ from aiogram import Bot, Dispatcher, F
 from aiogram.filters import CommandStart
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo, CallbackQuery, Message
 from aiogram.client.default import DefaultBotProperties
-import db, sheets
+import db, sheets, features
 
 logging.basicConfig(level=logging.INFO)
 TOKEN=os.environ['BOT_TOKEN']
@@ -53,10 +53,10 @@ async def profile(req):
  db.upsert_user(u,lang=p.get('lang',''))
  person=db.profile(u['id'])
  await sheets.mirror(person)
- return web.json_response({'user':person,'branches':db.BRANCHES,'instagram':os.getenv('INSTAGRAM_URL',''), 'orders_enabled':(ENABLE_ORDERS and all(ADMINS.values())) or (TEST_ORDERS and u['id'] in OWNERS), 'test_mode':TEST_ORDERS and u['id'] in OWNERS})
+ return web.json_response({'user':person,'branches':db.BRANCHES,'instagram':os.getenv('INSTAGRAM_URL',''), 'orders_enabled':(ENABLE_ORDERS and all(ADMINS.values())) or (TEST_ORDERS and u['id'] in OWNERS), 'test_mode':TEST_ORDERS and u['id'] in OWNERS,'admin':u['id'] in OWNERS or any(u['id'] in a for a in ADMINS.values())})
 
 async def menu(req):
- return web.json_response({'products':db.MENU,'demo':True,'orders_enabled':ENABLE_ORDERS and all(ADMINS.values())})
+ return web.json_response({'products':db.catalog() or db.MENU,'demo':not bool(db.catalog()),'promos':db.promos(),'orders_enabled':ENABLE_ORDERS and all(ADMINS.values())})
 
 async def rewards(req):
  p,u=await payload(req)
@@ -104,7 +104,7 @@ async def order(req):
  if not re.fullmatch(r'\+?[0-9 ()-]{9,22}',phone):raise web.HTTPBadRequest(text='Укажите телефон')
  raw=p.get('items')
  if not isinstance(raw,list) or not raw or len(raw)>50:raise web.HTTPBadRequest(text='Пустая корзина')
- catalog={x['id']:x for x in db.MENU}
+ catalog={x['id']:x for x in (db.catalog() or db.MENU)}
  normalized=[];total=0
  for line in raw:
   if not isinstance(line,dict):raise web.HTTPBadRequest(text='Invalid item')
@@ -205,6 +205,7 @@ async def main():
  db.init()
  logging.info('Shirona SQLite initialized at %s',db.DB)
  app=web.Application(middlewares=[cors],client_max_size=65536)
+ features.setup(app,payload,OWNERS,ADMINS,BOT,sheets)
  app.add_routes([web.get('/api/health',health),web.get('/api/menu',menu),web.post('/api/profile',profile),web.post('/api/orders',history),web.post('/api/rewards',rewards),web.post('/api/cake-request',cake_request),web.post('/api/order',order),web.options('/{tail:.*}',health)])
  runner=web.AppRunner(app);await runner.setup();await web.TCPSite(runner,'0.0.0.0',PORT).start()
  sync_task=asyncio.create_task(sheets.periodic_sync())
