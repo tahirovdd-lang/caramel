@@ -111,6 +111,7 @@ async def order(req):
   item=catalog.get(line.get('id'))
   qty=line.get('qty')
   if not item or type(qty) is not int or not 1<=qty<=99:raise web.HTTPBadRequest(text='Invalid quantity')
+  if item.get('price_on_request'):raise web.HTTPBadRequest(text='Price on request; submit a custom cake request')
   normalized.append({'id':item['id'],'name':item['name']['ru'],'qty':qty,'price':item['price']})
   total+=item['price']*qty
  if total>100000000:raise web.HTTPBadRequest(text='Total too high')
@@ -220,3 +221,4 @@ async def main():
   await asyncio.gather(sync_task,backup_task,return_exceptions=True)
   await runner.cleanup();await BOT.session.close()
 if __name__=='__main__':asyncio.run(main())
+

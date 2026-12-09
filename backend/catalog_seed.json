@@ -1,0 +1,1172 @@
+[
+  {
+    "id": "shirona_001",
+    "category": "coffee",
+    "name_ru": "Эспрессо",
+    "name_uz": "Espresso",
+    "name_tj": "Эспрессо",
+    "price": 20000,
+    "weight": "порция"
+  },
+  {
+    "id": "shirona_002",
+    "category": "coffee",
+    "name_ru": "Двойной эспрессо",
+    "name_uz": "Ikki porsiya espresso",
+    "name_tj": "Эспрессои дукарата",
+    "price": 25000,
+    "weight": "порция"
+  },
+  {
+    "id": "shirona_003",
+    "category": "coffee",
+    "name_ru": "Американо",
+    "name_uz": "Amerikano",
+    "name_tj": "Американо",
+    "price": 22000,
+    "weight": "200 мл"
+  },
+  {
+    "id": "shirona_004",
+    "category": "coffee",
+    "name_ru": "Капучино",
+    "name_uz": "Kapuchino",
+    "name_tj": "Капучино",
+    "price": 28000,
+    "weight": "200 мл"
+  },
+  {
+    "id": "shirona_005",
+    "category": "coffee",
+    "name_ru": "Двойной капучино",
+    "name_uz": "Ikki porsiya kapuchino",
+    "name_tj": "Капучинои дукарата",
+    "price": 32000,
+    "weight": "390 мл"
+  },
+  {
+    "id": "shirona_006",
+    "category": "coffee",
+    "name_ru": "Латте",
+    "name_uz": "Latte",
+    "name_tj": "Латте",
+    "price": 32000,
+    "weight": "330 мл"
+  },
+  {
+    "id": "shirona_007",
+    "category": "coffee",
+    "name_ru": "Флэт уайт",
+    "name_uz": "Flet uayt",
+    "name_tj": "Флэт уайт",
+    "price": 35000,
+    "weight": "200 мл"
+  },
+  {
+    "id": "shirona_008",
+    "category": "coffee",
+    "name_ru": "Молоко",
+    "name_uz": "Sut",
+    "name_tj": "Шир",
+    "price": 5000,
+    "weight": "50 мл"
+  },
+  {
+    "id": "shirona_009",
+    "category": "tea",
+    "name_ru": "Ягодный чай",
+    "name_uz": "Rezavor mevali choy",
+    "name_tj": "Чой бо буттамева",
+    "price": 35000,
+    "weight": "1 л"
+  },
+  {
+    "id": "shirona_010",
+    "category": "tea",
+    "name_ru": "Согревающий чай",
+    "name_uz": "Isituvchi choy",
+    "name_tj": "Чойи гармкунанда",
+    "price": 35000,
+    "weight": "1 л"
+  },
+  {
+    "id": "shirona_011",
+    "category": "tea",
+    "name_ru": "Мараканский чай",
+    "name_uz": "Marakand choyi",
+    "name_tj": "Чойи Мараканд",
+    "price": 35000,
+    "weight": "1 л"
+  },
+  {
+    "id": "shirona_012",
+    "category": "tea",
+    "name_ru": "Зелёный чай",
+    "name_uz": "Yashil choy",
+    "name_tj": "Чойи сабз",
+    "price": 15000,
+    "weight": "1 л"
+  },
+  {
+    "id": "shirona_013",
+    "category": "tea",
+    "name_ru": "Чай Эрл Грей",
+    "name_uz": "Erl Grey choyi",
+    "name_tj": "Чойи Эрл Грей",
+    "price": 20000,
+    "weight": "1 л"
+  },
+  {
+    "id": "shirona_014",
+    "category": "tea",
+    "name_ru": "Чай Молочный улун",
+    "name_uz": "Sutli ulun choyi",
+    "name_tj": "Чойи улуни ширӣ",
+    "price": 25000,
+    "weight": "1 л"
+  },
+  {
+    "id": "shirona_015",
+    "category": "tea",
+    "name_ru": "Чай пуэр",
+    "name_uz": "Puer choyi",
+    "name_tj": "Чойи пуэр",
+    "price": 35000,
+    "weight": "1 л"
+  },
+  {
+    "id": "shirona_016",
+    "category": "tea",
+    "name_ru": "Чай Дан Хун Пао",
+    "name_uz": "Dan Hun Pao choyi",
+    "name_tj": "Чойи Дан Хун Пао",
+    "price": 35000,
+    "weight": "1 л"
+  },
+  {
+    "id": "shirona_017",
+    "category": "tea",
+    "name_ru": "Чай с жасмином",
+    "name_uz": "Yasminli choy",
+    "name_tj": "Чой бо ёсуман",
+    "price": 20000,
+    "weight": "1 л"
+  },
+  {
+    "id": "shirona_018",
+    "category": "tea",
+    "name_ru": "Чай с чабрецом",
+    "name_uz": "Kiyik o‘tli choy",
+    "name_tj": "Чой бо пудинаи кӯҳӣ",
+    "price": 20000,
+    "weight": "1 л"
+  },
+  {
+    "id": "shirona_019",
+    "category": "tea",
+    "name_ru": "Турецкий чай",
+    "name_uz": "Turk choyi",
+    "name_tj": "Чойи туркӣ",
+    "price": 50000,
+    "weight": "1 л"
+  },
+  {
+    "id": "shirona_020",
+    "category": "fresh",
+    "name_ru": "Апельсиновый фреш",
+    "name_uz": "Yangi siqilgan apelsin sharbati",
+    "name_tj": "Шарбати тару тозаи афлесун",
+    "price": 58000,
+    "weight": "330 мл"
+  },
+  {
+    "id": "shirona_021",
+    "category": "fresh",
+    "name_ru": "Яблочный фреш",
+    "name_uz": "Yangi siqilgan olma sharbati",
+    "name_tj": "Шарбати тару тозаи себ",
+    "price": 50000,
+    "weight": "330 мл"
+  },
+  {
+    "id": "shirona_022",
+    "category": "fresh",
+    "name_ru": "Гранатовый фреш",
+    "name_uz": "Yangi siqilgan anor sharbati",
+    "name_tj": "Шарбати тару тозаи анор",
+    "price": 43000,
+    "weight": "330 мл"
+  },
+  {
+    "id": "shirona_023",
+    "category": "fresh",
+    "name_ru": "Морковный фреш",
+    "name_uz": "Yangi siqilgan sabzi sharbati",
+    "name_tj": "Шарбати тару тозаи сабзӣ",
+    "price": 26000,
+    "weight": "330 мл"
+  },
+  {
+    "id": "shirona_024",
+    "category": "fresh",
+    "name_ru": "Яблочно-морковный фреш",
+    "name_uz": "Olma va sabzi fresh",
+    "name_tj": "Шарбати себу сабзӣ",
+    "price": 40000,
+    "weight": "330 мл"
+  },
+  {
+    "id": "shirona_025",
+    "category": "fresh",
+    "name_ru": "Яблочно-апельсиновый фреш",
+    "name_uz": "Olma va apelsin fresh",
+    "name_tj": "Шарбати себу афлесун",
+    "price": 58000,
+    "weight": "330 мл"
+  },
+  {
+    "id": "shirona_026",
+    "category": "samsa",
+    "name_ru": "Самса жульен",
+    "name_uz": "Julyen somsa",
+    "name_tj": "Самбӯсаи жюлен",
+    "price": 20000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_027",
+    "category": "samsa",
+    "name_ru": "Самса жульен",
+    "name_uz": "Julyen somsa",
+    "name_tj": "Самбӯсаи жюлен",
+    "price": 25000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_028",
+    "category": "samsa",
+    "name_ru": "Самса треугольная",
+    "name_uz": "Uchburchak somsa",
+    "name_tj": "Самбӯсаи секунҷа",
+    "price": 8000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_029",
+    "category": "samsa",
+    "name_ru": "Самса круглая",
+    "name_uz": "Dumaloq somsa",
+    "name_tj": "Самбӯсаи гирд",
+    "price": 7000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_030",
+    "category": "samsa",
+    "name_ru": "Самса томчи, мини",
+    "name_uz": "Mini tomchi somsa",
+    "name_tj": "Самбӯсаи томчӣ, хурд",
+    "price": 7000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_031",
+    "category": "samsa",
+    "name_ru": "Самса томчи",
+    "name_uz": "Tomchi somsa",
+    "name_tj": "Самбӯсаи томчӣ",
+    "price": 8000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_032",
+    "category": "samsa",
+    "name_ru": "Самса квадратная",
+    "name_uz": "Kvadrat somsa",
+    "name_tj": "Самбӯсаи чоркунҷа",
+    "price": 12000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_033",
+    "category": "samsa",
+    "name_ru": "Самса из тыквы",
+    "name_uz": "Qovoqli somsa",
+    "name_tj": "Самбӯса бо каду",
+    "price": 6000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_034",
+    "category": "samsa",
+    "name_ru": "Самса из шпината",
+    "name_uz": "Ismaloqli somsa",
+    "name_tj": "Самбӯса бо испаноқ",
+    "price": 6000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_035",
+    "category": "samsa",
+    "name_ru": "Самса круглая балиш, мини",
+    "name_uz": "Mini dumaloq balish somsa",
+    "name_tj": "Самбӯсаи гирди балиш, хурд",
+    "price": 7000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_036",
+    "category": "samsa",
+    "name_ru": "Самса круглая балиш",
+    "name_uz": "Dumaloq balish somsa",
+    "name_tj": "Самбӯсаи гирди балиш",
+    "price": 8000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_037",
+    "category": "samsa",
+    "name_ru": "Самса круглая с курицей",
+    "name_uz": "Tovuqli dumaloq somsa",
+    "name_tj": "Самбӯсаи гирд бо мурғ",
+    "price": 7000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_038",
+    "category": "samsa",
+    "name_ru": "Самса жареная с сахаром",
+    "name_uz": "Shakarli qovurilgan somsa",
+    "name_tj": "Самбӯсаи бирён бо шакар",
+    "price": 8000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_039",
+    "category": "pastries",
+    "name_ru": "Гилбинди",
+    "name_uz": "Gilbindi",
+    "name_tj": "Гилбиндӣ",
+    "price": 6000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_040",
+    "category": "bichak",
+    "name_ru": "Бичак жареный со шпинатом",
+    "name_uz": "Ismaloqli qovurilgan bichak",
+    "name_tj": "Бичаки бирён бо испаноқ",
+    "price": 5000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_041",
+    "category": "bichak",
+    "name_ru": "Бичак жареный с картофелем",
+    "name_uz": "Kartoshkali qovurilgan bichak",
+    "name_tj": "Бичаки бирён бо картошка",
+    "price": 5000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_042",
+    "category": "bichak",
+    "name_ru": "Бичак жареный с тыквой",
+    "name_uz": "Qovoqli qovurilgan bichak",
+    "name_tj": "Бичаки бирён бо каду",
+    "price": 5000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_043",
+    "category": "bichak",
+    "name_ru": "Бичак жареный с кабачками",
+    "name_uz": "Kabachkili qovurilgan bichak",
+    "name_tj": "Бичаки бирён бо кадуча",
+    "price": 5000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_044",
+    "category": "bichak",
+    "name_ru": "Бичак запечённый со шпинатом",
+    "name_uz": "Ismaloqli pishirilgan bichak",
+    "name_tj": "Бичаки пухта бо испаноқ",
+    "price": 5000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_045",
+    "category": "bichak",
+    "name_ru": "Бичак запечённый с тыквой",
+    "name_uz": "Qovoqli pishirilgan bichak",
+    "name_tj": "Бичаки пухта бо каду",
+    "price": 5000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_046",
+    "category": "bichak",
+    "name_ru": "Бичак запечённый с кабачками",
+    "name_uz": "Kabachkili pishirilgan bichak",
+    "name_tj": "Бичаки пухта бо кадуча",
+    "price": 5000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_047",
+    "category": "bread",
+    "name_ru": "Фатир",
+    "name_uz": "Patir",
+    "name_tj": "Фатир",
+    "price": 15000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_048",
+    "category": "bread",
+    "name_ru": "Фатир с луком",
+    "name_uz": "Piyozli patir",
+    "name_tj": "Фатир бо пиёз",
+    "price": 15000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_049",
+    "category": "bread",
+    "name_ru": "Фатир с дурда",
+    "name_uz": "Durdali patir",
+    "name_tj": "Фатир бо дурда",
+    "price": 15000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_050",
+    "category": "bread",
+    "name_ru": "Лепёшка",
+    "name_uz": "Non",
+    "name_tj": "Нон",
+    "price": 5000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_051",
+    "category": "savory",
+    "name_ru": "Калач с мясом",
+    "name_uz": "Go‘shtli kalach",
+    "name_tj": "Калач бо гӯшт",
+    "price": 16000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_052",
+    "category": "savory",
+    "name_ru": "Блинчики с мясом",
+    "name_uz": "Go‘shtli quymoq",
+    "name_tj": "Блинчик бо гӯшт",
+    "price": 8000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_053",
+    "category": "savory",
+    "name_ru": "Блинчики с творогом",
+    "name_uz": "Tvorogli quymoq",
+    "name_tj": "Блинчик бо творог",
+    "price": 6000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_054",
+    "category": "savory",
+    "name_ru": "Беляши с мясом",
+    "name_uz": "Go‘shtli belyash",
+    "name_tj": "Беляш бо гӯшт",
+    "price": 7000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_055",
+    "category": "savory",
+    "name_ru": "Пирожки с картофелем",
+    "name_uz": "Kartoshkali pirojki",
+    "name_tj": "Пирожки бо картошка",
+    "price": 5000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_056",
+    "category": "savory",
+    "name_ru": "Сосиска в тесте",
+    "name_uz": "Xamirda sosiska",
+    "name_tj": "Ҳасибча дар хамир",
+    "price": 8000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_057",
+    "category": "savory",
+    "name_ru": "Пицца",
+    "name_uz": "Pitsa",
+    "name_tj": "Питса",
+    "price": 18000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_058",
+    "category": "savory",
+    "name_ru": "Хачапури",
+    "name_uz": "Xachapuri",
+    "name_tj": "Хачапури",
+    "price": 8000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_059",
+    "category": "pastries",
+    "name_ru": "Булочка с корицей",
+    "name_uz": "Dolchinli bulochka",
+    "name_tj": "Булочка бо дорчин",
+    "price": 6000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_060",
+    "category": "pastries",
+    "name_ru": "Булочка «Сердечко»",
+    "name_uz": "Yurakcha bulochka",
+    "name_tj": "Булочкаи «Дилча»",
+    "price": 6000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_061",
+    "category": "pastries",
+    "name_ru": "Блунлер с лимоном",
+    "name_uz": "Limonli blunler",
+    "name_tj": "Блунлер бо лимӯ",
+    "price": 6000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_062",
+    "category": "pastries",
+    "name_ru": "Блунлер с клубникой",
+    "name_uz": "Qulupnayli blunler",
+    "name_tj": "Блунлер бо қулфинай",
+    "price": 6000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_063",
+    "category": "pastries",
+    "name_ru": "Лимонник",
+    "name_uz": "Limonnik",
+    "name_tj": "Лимонник",
+    "price": 4000,
+    "weight": "кусок"
+  },
+  {
+    "id": "shirona_064",
+    "category": "baklava",
+    "name_ru": "Пахлава",
+    "name_uz": "Paxlava",
+    "name_tj": "Пахлава",
+    "price": 7000,
+    "weight": "кусок"
+  },
+  {
+    "id": "shirona_065",
+    "category": "pastries",
+    "name_ru": "Творожник",
+    "name_uz": "Tvorojnik",
+    "name_tj": "Творожник",
+    "price": 7000,
+    "weight": "кусок"
+  },
+  {
+    "id": "shirona_066",
+    "category": "pastries",
+    "name_ru": "Творожник с безе",
+    "name_uz": "Bezeli tvorojnik",
+    "name_tj": "Творожник бо безе",
+    "price": 12000,
+    "weight": "кусок"
+  },
+  {
+    "id": "shirona_067",
+    "category": "pastries",
+    "name_ru": "Рогалики с мёдом",
+    "name_uz": "Asalli rogalik",
+    "name_tj": "Рогалик бо асал",
+    "price": 3000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_068",
+    "category": "cookies",
+    "name_ru": "Печенье «Тюльпан»",
+    "name_uz": "Lola pechenyesi",
+    "name_tj": "Кулчаи «Лола»",
+    "price": 4000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_069",
+    "category": "croissants",
+    "name_ru": "Круассан",
+    "name_uz": "Kruassan",
+    "name_tj": "Круассан",
+    "price": 8000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_070",
+    "category": "croissants",
+    "name_ru": "Круассан с шоколадом",
+    "name_uz": "Shokoladli kruassan",
+    "name_tj": "Круассан бо шоколад",
+    "price": 15000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_071",
+    "category": "croissants",
+    "name_ru": "Круассан дениш с клубникой",
+    "name_uz": "Qulupnayli denish kruassan",
+    "name_tj": "Круассани дениш бо қулфинай",
+    "price": 10000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_072",
+    "category": "croissants",
+    "name_ru": "Круассан дениш с малиной",
+    "name_uz": "Malinali denish kruassan",
+    "name_tj": "Круассани дениш бо тамашк",
+    "price": 10000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_073",
+    "category": "croissants",
+    "name_ru": "Круассан дениш, фруктовый микс",
+    "name_uz": "Mevali miks denish kruassan",
+    "name_tj": "Круассани дениш бо омехтаи меваҳо",
+    "price": 10000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_074",
+    "category": "cookies",
+    "name_ru": "Песочное печенье «Ёжик»",
+    "name_uz": "Tipratikan qumli pechenyesi",
+    "name_tj": "Кулчаи регии «Хорпушт»",
+    "price": 2000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_075",
+    "category": "cookies",
+    "name_ru": "Печенье «Орешки»",
+    "name_uz": "Yong‘oqcha pechenyesi",
+    "name_tj": "Кулчаи «Чормағзча»",
+    "price": 2000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_076",
+    "category": "cookies",
+    "name_ru": "Песочное печенье «Полумесяц»",
+    "name_uz": "Yarim oy qumli pechenyesi",
+    "name_tj": "Кулчаи регии «Ҳилол»",
+    "price": 2000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_077",
+    "category": "cookies",
+    "name_ru": "Песочное печенье «Американо»",
+    "name_uz": "Amerikano qumli pechenyesi",
+    "name_tj": "Кулчаи регии «Американо»",
+    "price": 3000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_078",
+    "category": "cookies",
+    "name_ru": "Песочное печенье «Американо» с шоколадом",
+    "name_uz": "Shokoladli Amerikano qumli pechenyesi",
+    "name_tj": "Кулчаи регии «Американо» бо шоколад",
+    "price": 3000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_079",
+    "category": "baklava",
+    "name_ru": "Пахлава-рулет",
+    "name_uz": "Paxlava ruleti",
+    "name_tj": "Рулети пахлава",
+    "price": 4000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_080",
+    "category": "pastries",
+    "name_ru": "Клубничный пирог",
+    "name_uz": "Qulupnayli pirog",
+    "name_tj": "Пирог бо қулфинай",
+    "price": 10000,
+    "weight": "кусок"
+  },
+  {
+    "id": "shirona_081",
+    "category": "pastries",
+    "name_ru": "Кекс «Зебра»",
+    "name_uz": "Zebra keksi",
+    "name_tj": "Кекси «Зебра»",
+    "price": 55000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_082",
+    "category": "pastries",
+    "name_ru": "Морковный кекс",
+    "name_uz": "Sabzili keks",
+    "name_tj": "Кекс бо сабзӣ",
+    "price": 25000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_083",
+    "category": "savory",
+    "name_ru": "Мясной пирог",
+    "name_uz": "Go‘shtli pirog",
+    "name_tj": "Пирог бо гӯшт",
+    "price": 300000,
+    "weight": "1 лист"
+  },
+  {
+    "id": "shirona_084",
+    "category": "cakes",
+    "name_ru": "Листовой торт «Мужской идеал»",
+    "name_uz": "Mujskoy ideal listli torti",
+    "name_tj": "Торти листии «Мужской идеал»",
+    "price": 300000,
+    "weight": "1 лист"
+  },
+  {
+    "id": "shirona_085",
+    "category": "cakes",
+    "name_ru": "Листовой торт «Домашний медовик»",
+    "name_uz": "Uy medovigi listli torti",
+    "name_tj": "Торти листии асалии хонагӣ",
+    "price": 300000,
+    "weight": "1 лист"
+  },
+  {
+    "id": "shirona_086",
+    "category": "cakes",
+    "name_ru": "Листовой торт «Причуда»",
+    "name_uz": "Prichuda listli torti",
+    "name_tj": "Торти листии «Причуда»",
+    "price": 300000,
+    "weight": "1 лист"
+  },
+  {
+    "id": "shirona_087",
+    "category": "cakes",
+    "name_ru": "Листовой торт «Спартак»",
+    "name_uz": "Spartak listli torti",
+    "name_tj": "Торти листии «Спартак»",
+    "price": 300000,
+    "weight": "1 лист"
+  },
+  {
+    "id": "shirona_088",
+    "category": "cakes",
+    "name_ru": "Листовой торт «Наполеон»",
+    "name_uz": "Napoleon listli torti",
+    "name_tj": "Торти листии «Наполеон»",
+    "price": 300000,
+    "weight": "1 лист"
+  },
+  {
+    "id": "shirona_089",
+    "category": "cakes",
+    "name_ru": "Листовой торт «Наполеон блэк»",
+    "name_uz": "Napoleon Black listli torti",
+    "name_tj": "Торти листии «Наполеон блэк»",
+    "price": 300000,
+    "weight": "1 лист"
+  },
+  {
+    "id": "shirona_090",
+    "category": "pastries",
+    "name_ru": "Бананчик",
+    "name_uz": "Bananchik",
+    "name_tj": "Бананчик",
+    "price": 4000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_091",
+    "category": "pastry",
+    "name_ru": "Шу",
+    "name_uz": "Shu",
+    "name_tj": "Шу",
+    "price": 5000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_092",
+    "category": "pastry",
+    "name_ru": "Заварное пирожное",
+    "name_uz": "Qaynatma xamirli pirojniy",
+    "name_tj": "Пирожнии хамири дамкарда",
+    "price": 2000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_093",
+    "category": "pastry",
+    "name_ru": "Эклер",
+    "name_uz": "Ekler",
+    "name_tj": "Эклер",
+    "price": 3000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_094",
+    "category": "pastry",
+    "name_ru": "Эклер с шоколадом",
+    "name_uz": "Shokoladli ekler",
+    "name_tj": "Эклер бо шоколад",
+    "price": 6000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_095",
+    "category": "pastry",
+    "name_ru": "Эклер большой",
+    "name_uz": "Katta ekler",
+    "name_tj": "Эклер калон",
+    "price": 15000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_096",
+    "category": "pastry",
+    "name_ru": "Эклер большой с шоколадом",
+    "name_uz": "Katta shokoladli ekler",
+    "name_tj": "Эклер калон бо шоколад",
+    "price": 15000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_097",
+    "category": "rolls",
+    "name_ru": "Рулет «Лакомка»",
+    "name_uz": "Lakomka ruleti",
+    "name_tj": "Рулети «Лакомка»",
+    "price": 40000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_098",
+    "category": "rolls",
+    "name_ru": "Рулет классический",
+    "name_uz": "Klassik rulet",
+    "name_tj": "Рулети классикӣ",
+    "price": 35000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_099",
+    "category": "rolls",
+    "name_ru": "Рулет «Чоко»",
+    "name_uz": "Choko ruleti",
+    "name_tj": "Рулети «Чоко»",
+    "price": 40000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_100",
+    "category": "rolls",
+    "name_ru": "Рулет фруктовый",
+    "name_uz": "Mevali rulet",
+    "name_tj": "Рулети мевагӣ",
+    "price": 40000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_101",
+    "category": "trifles",
+    "name_ru": "Трайфл большой",
+    "name_uz": "Katta trayfl",
+    "name_tj": "Трайфли калон",
+    "price": 40000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_102",
+    "category": "trifles",
+    "name_ru": "Трайфл мини",
+    "name_uz": "Mini trayfl",
+    "name_tj": "Трайфли хурд",
+    "price": 15000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_103",
+    "category": "trifles",
+    "name_ru": "Трайфл Oreo",
+    "name_uz": "Oreo trayfli",
+    "name_tj": "Трайфли Oreo",
+    "price": 25000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_104",
+    "category": "trifles",
+    "name_ru": "Трайфл фисташковый",
+    "name_uz": "Pistali trayfl",
+    "name_tj": "Трайфл бо писта",
+    "price": 30000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_105",
+    "category": "trifles",
+    "name_ru": "Трайфл Lotus",
+    "name_uz": "Lotus trayfli",
+    "name_tj": "Трайфли Lotus",
+    "price": 25000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_106",
+    "category": "trifles",
+    "name_ru": "Трайфл «Бархатный»",
+    "name_uz": "Baxmal trayfl",
+    "name_tj": "Трайфли «Бахмалӣ»",
+    "price": 25000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_107",
+    "category": "cakes",
+    "name_ru": "Листовой торт «Кофе»",
+    "name_uz": "Qahva listli torti",
+    "name_tj": "Торти листии «Қаҳва»",
+    "price": 300000,
+    "weight": "1 лист"
+  },
+  {
+    "id": "shirona_108",
+    "category": "cakes",
+    "name_ru": "Листовой торт «Сникерс»",
+    "name_uz": "Snikers listli torti",
+    "name_tj": "Торти листии «Сникерс»",
+    "price": 300000,
+    "weight": "1 лист"
+  },
+  {
+    "id": "shirona_109",
+    "category": "molded_desserts",
+    "name_ru": "Корпусный десерт (вишня)",
+    "name_uz": "Olchali qobiqli desert",
+    "name_tj": "Десерти қабатдор (олуча)",
+    "price": 25000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_110",
+    "category": "molded_desserts",
+    "name_ru": "Корпусный десерт (мандарин)",
+    "name_uz": "Mandarinli qobiqli desert",
+    "name_tj": "Десерти қабатдор (мандарин)",
+    "price": 25000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_111",
+    "category": "molded_desserts",
+    "name_ru": "Корпусный десерт (маракуйя)",
+    "name_uz": "Marakuyali qobiqli desert",
+    "name_tj": "Десерти қабатдор (маракуйя)",
+    "price": 25000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_112",
+    "category": "molded_desserts",
+    "name_ru": "Корпусный десерт (черника)",
+    "name_uz": "Chernika qobiqli desert",
+    "name_tj": "Десерти қабатдор (черника)",
+    "price": 25000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_113",
+    "category": "molded_desserts",
+    "name_ru": "Корпусный десерт (малина)",
+    "name_uz": "Malinali qobiqli desert",
+    "name_tj": "Десерти қабатдор (тамашк)",
+    "price": 25000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_114",
+    "category": "molded_desserts",
+    "name_ru": "Корпусный десерт (клубника)",
+    "name_uz": "Qulupnayli qobiqli desert",
+    "name_tj": "Десерти қабатдор (қулфинай)",
+    "price": 25000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_115",
+    "category": "molded_desserts",
+    "name_ru": "Корпусный десерт (лимон)",
+    "name_uz": "Limonli qobiqli desert",
+    "name_tj": "Десерти қабатдор (лимӯ)",
+    "price": 25000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_116",
+    "category": "molded_desserts",
+    "name_ru": "Корпусный десерт (фисташка)",
+    "name_uz": "Pistali qobiqli desert",
+    "name_tj": "Десерти қабатдор (писта)",
+    "price": 25000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_117",
+    "category": "molded_desserts",
+    "name_ru": "Корпусный десерт (груша)",
+    "name_uz": "Nokli qobiqli desert",
+    "name_tj": "Десерти қабатдор (нок)",
+    "price": 25000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_118",
+    "category": "molded_desserts",
+    "name_ru": "Корпусный мини-десерт (вишня)",
+    "name_uz": "Olchali mini qobiqli desert",
+    "name_tj": "Мини-десерти қабатдор (олуча)",
+    "price": 7000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_119",
+    "category": "molded_desserts",
+    "name_ru": "Корпусный мини-десерт (малина)",
+    "name_uz": "Malinali mini qobiqli desert",
+    "name_tj": "Мини-десерти қабатдор (тамашк)",
+    "price": 7000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_120",
+    "category": "molded_desserts",
+    "name_ru": "Корпусный мини-десерт (клубника)",
+    "name_uz": "Qulupnayli mini qobiqli desert",
+    "name_tj": "Мини-десерти қабатдор (қулфинай)",
+    "price": 7000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_121",
+    "category": "molded_desserts",
+    "name_ru": "Корпусный мини-десерт (лимон)",
+    "name_uz": "Limonli mini qobiqli desert",
+    "name_tj": "Мини-десерти қабатдор (лимӯ)",
+    "price": 7000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_122",
+    "category": "molded_desserts",
+    "name_ru": "Корпусный мини-десерт (фисташка)",
+    "name_uz": "Pistali mini qobiqli desert",
+    "name_tj": "Мини-десерти қабатдор (писта)",
+    "price": 7000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_123",
+    "category": "molded_desserts",
+    "name_ru": "Корпусный мини-десерт (кофе)",
+    "name_uz": "Qahvali mini qobiqli desert",
+    "name_tj": "Мини-десерти қабатдор (қаҳва)",
+    "price": 7000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_124",
+    "category": "cakes",
+    "name_ru": "Муссовый торт",
+    "name_uz": "Mussli tort",
+    "name_tj": "Торти муссӣ",
+    "price": 60000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_125",
+    "category": "cakes",
+    "name_ru": "Торт бенто",
+    "name_uz": "Bento tort",
+    "name_tj": "Торти бенто",
+    "price": 70000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_126",
+    "category": "cakes",
+    "name_ru": "Торт бенто макс",
+    "name_uz": "Bento maks tort",
+    "name_tj": "Торти бенто макс",
+    "price": 120000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_127",
+    "category": "cakes",
+    "name_ru": "Торт «Классик»",
+    "name_uz": "Klassik tort",
+    "name_tj": "Торти «Классик»",
+    "price": 250000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_128",
+    "category": "cakes",
+    "name_ru": "Торт «Стандарт»",
+    "name_uz": "Standart tort",
+    "name_tj": "Торти «Стандарт»",
+    "price": 180000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_129",
+    "category": "cakes",
+    "name_ru": "Торт «Эксклюзив»",
+    "name_uz": "Eksklyuziv tort",
+    "name_tj": "Торти «Эксклюзив»",
+    "price": 300000,
+    "weight": "шт"
+  },
+  {
+    "id": "shirona_130",
+    "category": "cakes",
+    "name_ru": "Квадратный торт на заказ (25×25, 25×30, 30×30, 30×40…)",
+    "name_uz": "Buyurtma kvadrat tort (25×25, 25×30, 30×30, 30×40…)",
+    "name_tj": "Торти чоркунҷаи фармоишӣ (25×25, 25×30, 30×30, 30×40…)",
+    "price": 0,
+    "weight": "шт"
+  }
+]

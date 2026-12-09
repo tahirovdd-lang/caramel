@@ -1,5 +1,6 @@
 import json, os, sqlite3, threading, time
 from contextlib import contextmanager
+from pathlib import Path
 
 DB = os.path.abspath(os.path.expanduser(os.getenv('DB_PATH','/app/data/shirona.sqlite3')))
 LOCK = threading.RLock()
@@ -10,7 +11,7 @@ MENU = [
  {'id':'dessert_1','category':'desserts','name':{'ru':'Тирамису','uz':'Tiramisu','tj':'Тирамису'},'price':42000,'emoji':'🍮'},
  {'id':'dessert_2','category':'desserts','name':{'ru':'Эклер','uz':'Ekler','tj':'Эклер'},'price':23000,'emoji':'🥐'},
 ]
-# IMPORTANT: demo catalog only. Replace items/prices before ENABLE_ORDERS=true.
+# Legacy demo fallback only; the actual catalogue is imported on startup.
 @contextmanager
 def conn():
  with LOCK:
@@ -39,6 +40,15 @@ CREATE TABLE IF NOT EXISTS promos(id INTEGER PRIMARY KEY AUTOINCREMENT, title TE
 CREATE TABLE IF NOT EXISTS marketing_optin(user_id INTEGER PRIMARY KEY, enabled INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS birthday_info(user_id INTEGER PRIMARY KEY, birthday TEXT);
 CREATE TABLE IF NOT EXISTS birthday_gifts(user_id INTEGER NOT NULL, year INTEGER NOT NULL, PRIMARY KEY(user_id,year));''')
+  # One-time import: keep existing catalog edits and all customer/order data.
+  c.execute('CREATE TABLE IF NOT EXISTS catalog_imports(id TEXT PRIMARY KEY, imported_at INTEGER NOT NULL)')
+  if not c.execute('SELECT 1 FROM catalog_imports WHERE id=?',('shirona-products-2026-12',)).fetchone():
+   items=json.loads(Path(__file__).with_name('catalog_seed.json').read_text(encoding='utf-8'))
+   now=int(time.time())
+   c.executemany("""INSERT OR IGNORE INTO catalog(id,category,name_ru,name_uz,name_tj,price,image_url,ingredients,weight,is_new,is_hit,active,updated_at)
+    VALUES(:id,:category,:name_ru,:name_uz,:name_tj,:price,'','',:weight,0,0,1,:updated_at)""",[dict(item,updated_at=now) for item in items])
+   c.execute('INSERT INTO catalog_imports VALUES(?,?)',('shirona-products-2026-12',now))
+
 
 def upsert_user(user,phone='',lang=''):
  with conn() as c:
@@ -96,10 +106,11 @@ def cashback_history(uid):
 def catalog():
  with conn() as c:
   rows=[dict(x) for x in c.execute('SELECT * FROM catalog WHERE active=1 ORDER BY category,name_ru')]
- return [{'id':r['id'],'category':r['category'],'name':{'ru':r['name_ru'],'uz':r['name_uz'] or r['name_ru'],'tj':r['name_tj'] or r['name_ru']},'price':r['price'],'image_url':r['image_url'] or '','ingredients':r['ingredients'] or '','weight':r['weight'] or '','is_new':bool(r['is_new']),'is_hit':bool(r['is_hit'])} for r in rows]
+ return [{'id':r['id'],'category':r['category'],'name':{'ru':r['name_ru'],'uz':r['name_uz'] or r['name_ru'],'tj':r['name_tj'] or r['name_ru']},'price':r['price'],'price_on_request':r['id']=='shirona_130' and r['price']==0,'image_url':r['image_url'] or '','ingredients':r['ingredients'] or '','weight':r['weight'] or '','is_new':bool(r['is_new']),'is_hit':bool(r['is_hit'])} for r in rows]
 
 def promos():
  with conn() as c:return [dict(r) for r in c.execute('SELECT * FROM promos WHERE active=1 ORDER BY id DESC LIMIT 20')]
 
 def loyalty(uid):
  with conn() as c:return [dict(r) for r in c.execute('SELECT * FROM loyalty_events WHERE user_id=? ORDER BY id DESC LIMIT 50',(uid,))]
+
