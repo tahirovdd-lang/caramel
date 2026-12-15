@@ -1,0 +1,29 @@
+[
+  {
+    "category": "cakes",
+    "title": {
+      "ru": "Торты на заказ",
+      "uz": "Buyurtma tortlar",
+      "tj": "Тортҳои фармоишӣ"
+    },
+    "image_url": ""
+  },
+  {
+    "category": "pastry",
+    "title": {
+      "ru": "Пирожные и десерты",
+      "uz": "Pirojniy va desertlar",
+      "tj": "Пирожниҳо ва шириниҳо"
+    },
+    "image_url": ""
+  },
+  {
+    "category": "pastries",
+    "title": {
+      "ru": "Праздничная выпечка",
+      "uz": "Bayram pishiriqlari",
+      "tj": "Пухтаниҳои идона"
+    },
+    "image_url": ""
+  }
+]
