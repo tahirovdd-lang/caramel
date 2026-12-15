@@ -48,6 +48,23 @@ CREATE TABLE IF NOT EXISTS birthday_gifts(user_id INTEGER NOT NULL, year INTEGER
    c.executemany("""INSERT OR IGNORE INTO catalog(id,category,name_ru,name_uz,name_tj,price,image_url,ingredients,weight,is_new,is_hit,active,updated_at)
     VALUES(:id,:category,:name_ru,:name_uz,:name_tj,:price,'','',:weight,0,0,1,:updated_at)""",[dict(item,updated_at=now) for item in items])
    c.execute('INSERT INTO catalog_imports VALUES(?,?)',('shirona-products-2026-12',now))
+  # Revised supplier price list: keep stable IDs and all owner-managed fields.
+  revision='shirona-products-2026-12-15'
+  if not c.execute('SELECT 1 FROM catalog_imports WHERE id=?',(revision,)).fetchone():
+   items=json.loads(Path(__file__).with_name('catalog_seed.json').read_text(encoding='utf-8'))
+   now=int(time.time())
+   c.executemany("""INSERT OR IGNORE INTO catalog(id,category,name_ru,name_uz,name_tj,price,image_url,ingredients,weight,is_new,is_hit,active,updated_at)
+    VALUES(:id,:category,:name_ru,:name_uz,:name_tj,:price,'','',:weight,0,0,1,:updated_at)""",[dict(item,updated_at=now) for item in items])
+   # Explicitly corrected names only. Preserve existing prices, photo, description,
+   # availability and flags; the old sheet positions keep their IDs.
+   renamed={'shirona_001','shirona_002','shirona_003','shirona_004','shirona_005','shirona_006','shirona_007',
+            'shirona_069','shirona_071','shirona_072','shirona_073','shirona_107','shirona_108'}
+   c.executemany("""UPDATE catalog SET category=:category,name_ru=:name_ru,name_uz=:name_uz,name_tj=:name_tj,updated_at=:updated_at WHERE id=:id""",
+    [dict(item,updated_at=now) for item in items if item['id'] in renamed])
+   # Retire the three explicitly deleted entries rather than erase historic IDs.
+   c.execute("UPDATE catalog SET active=0,updated_at=? WHERE id IN ('shirona_027','shirona_086','shirona_087')",(now,))
+   c.execute('INSERT INTO catalog_imports VALUES(?,?)',(revision,now))
+
 
 
 def upsert_user(user,phone='',lang=''):
@@ -113,4 +130,5 @@ def promos():
 
 def loyalty(uid):
  with conn() as c:return [dict(r) for r in c.execute('SELECT * FROM loyalty_events WHERE user_id=? ORDER BY id DESC LIMIT 50',(uid,))]
+
 
