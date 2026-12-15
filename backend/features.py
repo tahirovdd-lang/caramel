@@ -1,5 +1,5 @@
 """Shirona admin, loyalty, promotions."""
-import secrets,time,re
+import time,re
 from aiohttp import web
 import db
 
@@ -16,7 +16,7 @@ def setup(app,payload,owners,admins,bot,sheets):
    promos=[dict(r) for r in c.execute('SELECT * FROM promos ORDER BY id DESC LIMIT 50')] if u['id'] in owners else []
    clients=c.execute('SELECT COUNT(*) FROM users').fetchone()[0] if u['id'] in owners else None
   orders=[o for o in orders if o['branch'] in allowed]
-  return web.json_response({'owner':u['id'] in owners,'scope':sorted(allowed),'clients':clients,'orders':orders[:80],'cakes':[c for c in cakes if c['branch'] in allowed][:50],'catalog':products,'promos':promos,'summary':{b:{'orders':sum(o['branch']==b for o in orders),'revenue':sum(o['total'] for o in orders if o['branch']==b and o['status']=='completed'),'pending':sum(o['branch']==b and o['status'] not in ('completed','cancelled') for o in orders)} for b in allowed}})
+  return web.json_response({'owner':u['id'] in owners,'scope':sorted(allowed),'clients':clients,'orders':orders[:80],'cakes':[c for c in cakes if c['branch'] in allowed][:50],'catalog':products,'promos':promos,'summary':{b:{'orders':sum(o['branch']==b for o in orders),'revenue':sum(o['total']-o['cashback_used'] for o in orders if o['branch']==b and o['status']=='completed'),'pending':sum(o['branch']==b and o['status'] not in ('completed','cancelled') for o in orders)} for b in allowed}})
  async def product(req):
   p,u=await payload(req)
   if u['id'] not in owners:raise web.HTTPForbidden()
@@ -42,34 +42,6 @@ def setup(app,payload,owners,admins,bot,sheets):
    if type(p.get('enabled')) is bool:c.execute('INSERT INTO marketing_optin(user_id,enabled) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET enabled=excluded.enabled',(u['id'],int(p['enabled'])))
    r=c.execute('SELECT enabled FROM marketing_optin WHERE user_id=?',(u['id'],)).fetchone()
   return web.json_response({'enabled':bool(r[0]) if r else False})
- async def qr(req):
-  p,u=await payload(req);token=secrets.token_urlsafe(24)
-  with db.conn() as c:
-   c.execute('DELETE FROM qr_sessions WHERE user_id=? OR expires_at<?',(u['id'],int(time.time())))
-   c.execute('INSERT INTO qr_sessions(token,user_id,expires_at) VALUES(?,?,?)',(token,u['id'],int(time.time())+180))
-  return web.json_response({'token':token,'expires_in':180})
- async def redeem(req):
-  p,u=await payload(req);allowed=scope(u['id'])
-  if p.get('branch') not in allowed:raise web.HTTPForbidden(text='Нет доступа к филиалу')
-  try:amount=int(p.get('amount'))
-  except (ValueError,TypeError):raise web.HTTPBadRequest(text='Некорректная сумма')
-  if not amount or abs(amount)>1000000:raise web.HTTPBadRequest(text='Лимит 1 000 000 сум')
-  with db.conn() as c:
-   c.execute('BEGIN IMMEDIATE')
-   r=c.execute('SELECT user_id FROM qr_sessions WHERE token=? AND used_at IS NULL AND expires_at>?',(str(p.get('token','')),int(time.time()))).fetchone()
-   if not r:raise web.HTTPBadRequest(text='QR истёк или уже использован')
-   uid=int(r[0]);person=c.execute('SELECT cashback FROM users WHERE id=?',(uid,)).fetchone()
-   if not person or person[0]+amount<0:raise web.HTTPBadRequest(text='Недостаточно бонусов')
-   c.execute('UPDATE qr_sessions SET used_at=? WHERE token=?',(int(time.time()),str(p['token'])))
-   c.execute('UPDATE users SET cashback=cashback+? WHERE id=?',(amount,uid))
-   c.execute('INSERT INTO loyalty_events(user_id,amount,kind,note,created_at) VALUES(?,?,?,?,?)',(uid,amount,'qr',f'{p["branch"]} admin {u["id"]}',int(time.time())))
-  await sheets.mirror()
-  try:await bot.send_message(uid,f'🎁 Shirona: {"начислено" if amount>0 else "списано"} {abs(amount)} сум')
-  except Exception:pass
-  return web.json_response({'ok':True,'balance':person[0]+amount})
- async def events(req):
-  p,u=await payload(req)
-  return web.json_response({'entries':db.loyalty(u['id'])})
  async def broadcast(req):
   p,u=await payload(req)
   if u['id'] not in owners:raise web.HTTPForbidden()
@@ -81,4 +53,5 @@ def setup(app,payload,owners,admins,bot,sheets):
    try:await bot.send_message(uid,'🍰 Shirona Café & Bakery\n\n'+message);sent+=1
    except Exception:pass
   return web.json_response({'sent':sent,'subscribers':len(targets)})
- app.add_routes([web.post('/api/admin/overview',admin),web.post('/api/admin/product',product),web.post('/api/admin/promo',promo),web.post('/api/admin/broadcast',broadcast),web.post('/api/marketing',preferences),web.post('/api/loyalty/qr',qr),web.post('/api/loyalty/redeem',redeem),web.post('/api/loyalty/history',events)])
+ app.add_routes([web.post('/api/admin/overview',admin),web.post('/api/admin/product',product),web.post('/api/admin/promo',promo),web.post('/api/admin/broadcast',broadcast),web.post('/api/marketing',preferences)])
+

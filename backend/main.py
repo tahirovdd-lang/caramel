@@ -53,7 +53,7 @@ async def profile(req):
  db.upsert_user(u,lang=p.get('lang',''))
  person=db.profile(u['id'])
  await sheets.mirror(person)
- return web.json_response({'user':person,'branches':db.BRANCHES,'instagram':os.getenv('INSTAGRAM_URL',''), 'orders_enabled':(ENABLE_ORDERS and all(ADMINS.values()) and bool(db.catalog())) or (TEST_ORDERS and u['id'] in OWNERS), 'test_mode':TEST_ORDERS and u['id'] in OWNERS,'admin':u['id'] in OWNERS or any(u['id'] in a for a in ADMINS.values())})
+ return web.json_response({'user':person,'branches':db.BRANCHES,'instagram':os.getenv('INSTAGRAM_URL',''), 'orders_enabled':(ENABLE_ORDERS and all(ADMINS.values()) and bool(db.catalog())) or (TEST_ORDERS and u['id'] in OWNERS), 'cashback_payment_version':1,'test_mode':TEST_ORDERS and u['id'] in OWNERS,'admin':u['id'] in OWNERS or any(u['id'] in a for a in ADMINS.values())})
 
 async def menu(req):
  return web.json_response({'products':db.catalog() or db.MENU,'demo':not bool(db.catalog()),'promos':db.promos(),'orders_enabled':ENABLE_ORDERS and all(ADMINS.values()) and bool(db.catalog())})
@@ -98,6 +98,10 @@ async def order(req):
  production=ENABLE_ORDERS and all(ADMINS.values()) and bool(db.catalog())
  owner_test=TEST_ORDERS and u['id'] in OWNERS
  if not production and not owner_test:raise web.HTTPServiceUnavailable(text='Приём заказов пока не открыт')
+ request_id=p.get('request_id')
+ if request_id is not None and (not isinstance(request_id,str) or not re.fullmatch(r'[A-Za-z0-9_-]{16,100}',request_id)):raise web.HTTPBadRequest(text='Некорректный идентификатор заказа')
+ existing=db.find_order_request(u['id'],request_id)
+ if existing:return order_response(existing,duplicate=True)
  branch=p.get('branch')
  if branch not in db.BRANCHES:raise web.HTTPBadRequest(text='Выберите филиал')
  phone=str(p.get('phone','')).strip()
@@ -115,6 +119,11 @@ async def order(req):
   normalized.append({'id':item['id'],'name':item['name']['ru'],'qty':qty,'price':item['price']})
   total+=item['price']*qty
  if total>100000000:raise web.HTTPBadRequest(text='Total too high')
+ expected=p.get('expected_total')
+ if expected is not None and (type(expected) is not int or expected!=total):raise web.HTTPBadRequest(text='Цены изменились, обновите корзину')
+ cashback_used=p.get('cashback_used',0)
+ if type(cashback_used) is not int or cashback_used<0 or cashback_used>total:raise web.HTTPBadRequest(text='Некорректная сумма списания')
+ if cashback_used and not request_id:raise web.HTTPBadRequest(text='Некорректный идентификатор заказа')
  comment=str(p.get('comment',''))[:500]
  pickup_at=str(p.get('pickup_at','')).strip()[:25]
  if pickup_at:
@@ -123,21 +132,47 @@ async def order(req):
    if not datetime.now().replace(tzinfo=None)<dt<datetime.now().replace(tzinfo=None)+__import__('datetime').timedelta(days=30):raise ValueError()
   except ValueError:raise web.HTTPBadRequest(text='Некорректное время самовывоза')
  db.upsert_user(u,phone=phone,lang=p.get('lang',''))
- oid=db.create_order(u['id'],branch,normalized,total,phone,comment,pickup_at)
+ try:record,created=db.create_order(u['id'],branch,normalized,total,phone,comment,pickup_at,cashback_used,request_id)
+ except db.CashbackError as e:raise web.HTTPBadRequest(text=str(e))
+ if not created:return order_response(record,duplicate=True)
+ oid=record['id']
  await sheets.mirror(db.profile(u['id']))
  lines='\n'.join(f"• {x['name']} × {x['qty']} — {x['price']*x['qty']:,} сум" for x in normalized)
- message=f"🍰 <b>{'ТЕСТОВЫЙ ЗАКАЗ' if owner_test and not production else 'НОВЫЙ ЗАКАЗ'} SHIRONA #{oid}</b>\n🏪 {escape(db.BRANCHES[branch])}\n👤 {escape(u.get('first_name','Клиент'))} (ID {u['id']})\n📞 {escape(phone)}\n\n{escape(lines)}\n\n💰 <b>{total:,} сум</b>\n💬 {escape(comment)}\n🚶 Самовывоз"+(f"\n🕒 {escape(pickup_at)}" if pickup_at else "")
+ message=f"🍰 <b>{'ТЕСТОВЫЙ ЗАКАЗ' if owner_test and not production else 'НОВЫЙ ЗАКАЗ'} SHIRONA #{oid}</b>\n🏪 {escape(db.BRANCHES[branch])}\n👤 {escape(u.get('first_name','Клиент'))} (ID {u['id']})\n📞 {escape(phone)}\n\n{escape(lines)}\n\n💰 Товары: {total:,} сум\n🎁 Баллами: {cashback_used:,} сум\n💵 <b>К оплате: {total-cashback_used:,} сум</b>\n💬 {escape(comment)}\n🚶 Самовывоз"+(f"\n🕒 {escape(pickup_at)}" if pickup_at else "")
  kb=buttons(oid,'new')
  delivered=0
  for admin in ADMINS[branch]|OWNERS:
   try:await BOT.send_message(admin,message,reply_markup=kb);delivered+=1
   except Exception:logging.exception('Cannot notify admin %s',admin)
- if not delivered:logging.warning('Order %s saved but no admin notified',oid)
- return web.json_response({'ok':True,'order_id':oid,'total':total,'admin_notified':bool(delivered)})
+ if not delivered:
+  logging.warning('Order %s saved but no admin notified',oid)
+  # Do not leave reserved points stuck if nobody could receive a new order.
+  if cashback_used:
+   try:db.set_status(oid,'cancelled',expected_status='new')
+   except ValueError:pass
+   else:await sheets.mirror(db.profile(u['id']))
+  record=db.get_order(oid)
+ return order_response(record,admin_notified=bool(delivered))
+
+def order_response(record,admin_notified=False,duplicate=False):
+ person=db.profile(record['user_id'])
+ return web.json_response({'ok':True,'order_id':record['id'],'total':record['total'],'cashback_used':record['cashback_used'],'payable':record['total']-record['cashback_used'],'cashback_balance':person['cashback'],'status':record['status'],'admin_notified':admin_notified,'duplicate':duplicate})
 
 def buttons(oid,status):
  actions={'new':[('✅ Принять','accepted'),('❌ Отменить','cancelled')],'accepted':[('👩‍🍳 Готовится','preparing'),('✅ Готово','ready'),('❌ Отменить','cancelled')],'preparing':[('✅ Готово','ready'),('❌ Отменить','cancelled')],'ready':[('📦 Выдан','completed'),('❌ Отменить','cancelled')]}.get(status,[])
  return InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text=label,callback_data=f'st:{oid}:{val}')] for label,val in actions]) if actions else None
+
+def client_status_message(oid,status,bonus,refund,lang):
+ messages={
+  'ru':{'order':'Заказ','accepted':'Принят','preparing':'Готовится','ready':'Готов','completed':'Выдан','cancelled':'Отменён','earned':'Начислен кешбэк','refunded':'Возвращено баллов','currency':'сум'},
+  'uz':{'order':'Buyurtma','accepted':'Qabul qilindi','preparing':'Tayyorlanmoqda','ready':'Tayyor','completed':'Berildi','cancelled':'Bekor qilindi','earned':'Keshbek hisoblandi','refunded':'Ballar qaytarildi','currency':'so‘m'},
+  'tj':{'order':'Фармоиш','accepted':'Қабул шуд','preparing':'Омода мешавад','ready':'Омода','completed':'Супорида шуд','cancelled':'Бекор шуд','earned':'Кешбэк ҳисоб шуд','refunded':'Холҳо баргардонида шуданд','currency':'сӯм'}
+ }
+ m=messages.get(lang,messages['ru'])
+ text=f"🍰 {m['order']} #{oid}: {m.get(status,status)}"
+ if bonus:text+=f"\n🎁 {m['earned']}: {bonus:,} {m['currency']}".replace(',',' ')
+ if refund:text+=f"\n🎁 {m['refunded']}: {refund:,} {m['currency']}".replace(',',' ')
+ return text
 
 @DP.callback_query(F.data.startswith('st:'))
 async def change(q:CallbackQuery):
@@ -148,10 +183,12 @@ async def change(q:CallbackQuery):
   if q.from_user.id not in ADMINS[record['branch']]|OWNERS:
    await q.answer('Нет доступа',show_alert=True);return
   uid,bonus=db.set_status(oid,status)
-  await sheets.mirror(db.profile(uid))
+  person=db.profile(uid)
+  await sheets.mirror(person)
   if q.message:await q.message.edit_reply_markup(reply_markup=buttons(oid,status))
   await q.answer('Статус обновлён')
-  try:await BOT.send_message(uid,f'🍰 Заказ #{oid}: {status}'+(f'\n🎁 Начислен кешбэк: {bonus:,} сум' if bonus else ''))
+  lang=person.get('lang','ru') if person else 'ru'
+  try:await BOT.send_message(uid,client_status_message(oid,status,bonus,record['cashback_used'] if status=='cancelled' else 0,lang))
   except Exception:logging.exception('Cannot notify client')
  except (ValueError,KeyError) as e:await q.answer(str(e),show_alert=True)
 
@@ -161,6 +198,7 @@ async def start(m:Message):
  db.upsert_user({'id':u.id,'username':u.username or '','first_name':u.first_name or ''})
  await sheets.mirror(db.profile(u.id))
  lang=(u.language_code or 'ru').lower().split('-')[0]
+ if lang=='tg':lang='tj'
  if lang not in ('ru','uz','tj'):lang='ru'
  welcome={
   'ru':('Добро пожаловать в Shirona Bakery!','Нажмите кнопку ниже.','Открыть Shirona'),
@@ -168,7 +206,7 @@ async def start(m:Message):
   'tj':('Хуш омадед ба Shirona Bakery!','Тугмаи поёнро пахш кунед.','Кушодани Shirona')
  }
  title,prompt,button=welcome[lang]
- webapp_url=WEBAPP.rstrip('/')+'/?v=shirona-recovery-20261204-8' if '?' not in WEBAPP else WEBAPP+'&v=shirona-recovery-20261204-8'
+ webapp_url=WEBAPP.rstrip('/')+'/?v=shirona-cashback-20261215' if '?' not in WEBAPP else WEBAPP+'&v=shirona-cashback-20261215'
  kb=InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text='🍰 '+button,web_app=WebAppInfo(url=webapp_url))]])
  await m.answer('🍰 <b>'+title+'</b>\n'+prompt,reply_markup=kb)
 
@@ -221,4 +259,5 @@ async def main():
   await asyncio.gather(sync_task,backup_task,return_exceptions=True)
   await runner.cleanup();await BOT.session.close()
 if __name__=='__main__':asyncio.run(main())
+
 

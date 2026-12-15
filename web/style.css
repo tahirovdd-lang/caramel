@@ -407,3 +407,22 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}body{
 .works-dot:focus-visible,.works-actions button:focus-visible{outline:2px solid #8b5438;outline-offset:2px}
 @media(max-width:400px){.mc-fulfillment small{font-size:10px}.works-heading h2{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.works-dot::before{transition:none}}
+
+/* Cashback payment uses the existing Shirona palette and mobile field sizing. */
+.cashback-checkout{padding:14px 0 5px;border-bottom:1px solid #e4cbb5;margin-bottom:14px}
+.cashback-available{align-items:center;gap:8px}
+.cashback-available strong,.cashback-payable strong{color:#805139;white-space:nowrap}
+.cashback-available .ui-icon{color:#a76e4c}
+.cashback-checkout .muted{font-size:12px;line-height:1.5;margin:9px 0}
+.cashback-controls label{margin-top:11px}
+.cashback-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.cashback-buttons .btn{margin:0;min-height:44px;font-size:12px;line-height:1.35;padding:8px;white-space:normal}
+.cashback-controls input{width:100%}
+.cashback-spent{font-size:14px;margin-top:12px;gap:8px}
+.cashback-payable{font-size:18px;margin:12px 0;gap:8px}
+.cashback-history-row{gap:10px;padding:9px 0;border-bottom:1px solid #ead7bd}
+.cashback-history-row:last-child{border-bottom:0}
+.cashback-history-row b{white-space:nowrap}
+.cashback-negative{color:#86563e}
+#spend-balance{width:100%;margin:8px 0 0}
+.order-cashback p{font-size:13px;margin:8px 0 0}

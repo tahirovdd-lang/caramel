@@ -33,13 +33,19 @@ CREATE TABLE IF NOT EXISTS ledger(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id 
 CREATE TABLE IF NOT EXISTS cake_requests(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, branch TEXT NOT NULL, phone TEXT NOT NULL, weight TEXT NOT NULL, filling TEXT, design TEXT, inscription TEXT, pickup_at TEXT NOT NULL, reference_url TEXT, status TEXT NOT NULL DEFAULT 'new', created_at INTEGER NOT NULL);""")
   columns={r[1] for r in c.execute('PRAGMA table_info(orders)')}
   if 'pickup_at' not in columns:c.execute('ALTER TABLE orders ADD COLUMN pickup_at TEXT')
+  if 'cashback_used' not in columns:c.execute('ALTER TABLE orders ADD COLUMN cashback_used INTEGER NOT NULL DEFAULT 0')
+  if 'request_id' not in columns:c.execute('ALTER TABLE orders ADD COLUMN request_id TEXT')
+  c.execute('CREATE UNIQUE INDEX IF NOT EXISTS orders_request_unique ON orders(user_id,request_id) WHERE request_id IS NOT NULL')
   c.executescript('''CREATE TABLE IF NOT EXISTS catalog(id TEXT PRIMARY KEY, category TEXT NOT NULL, name_ru TEXT NOT NULL, name_uz TEXT, name_tj TEXT, price INTEGER NOT NULL, image_url TEXT, ingredients TEXT, weight TEXT, is_new INTEGER DEFAULT 0, is_hit INTEGER DEFAULT 0, active INTEGER DEFAULT 1, updated_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS loyalty_events(id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, amount INTEGER NOT NULL, kind TEXT NOT NULL, note TEXT, created_at INTEGER NOT NULL);
-CREATE TABLE IF NOT EXISTS qr_sessions(token TEXT PRIMARY KEY, user_id INTEGER NOT NULL, expires_at INTEGER NOT NULL, used_at INTEGER);
 CREATE TABLE IF NOT EXISTS promos(id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, description TEXT, active INTEGER DEFAULT 1, created_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS marketing_optin(user_id INTEGER PRIMARY KEY, enabled INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS birthday_info(user_id INTEGER PRIMARY KEY, birthday TEXT);
 CREATE TABLE IF NOT EXISTS birthday_gifts(user_id INTEGER NOT NULL, year INTEGER NOT NULL, PRIMARY KEY(user_id,year));''')
+  # Keep historical bonus operations, but retire QR generation/redemption.
+  event_columns={r[1] for r in c.execute('PRAGMA table_info(loyalty_events)')}
+  if 'order_id' not in event_columns:c.execute('ALTER TABLE loyalty_events ADD COLUMN order_id INTEGER')
+  c.execute('CREATE UNIQUE INDEX IF NOT EXISTS loyalty_order_kind_unique ON loyalty_events(order_id,kind) WHERE order_id IS NOT NULL')
   # One-time import: keep existing catalog edits and all customer/order data.
   c.execute('CREATE TABLE IF NOT EXISTS catalog_imports(id TEXT PRIMARY KEY, imported_at INTEGER NOT NULL)')
   if not c.execute('SELECT 1 FROM catalog_imports WHERE id=?',('shirona-products-2026-12',)).fetchone():
@@ -83,30 +89,58 @@ def orders(uid):
  with conn() as c:
   return [dict(r) for r in c.execute('SELECT * FROM orders WHERE user_id=? ORDER BY id DESC LIMIT 50',(uid,))]
 
-def create_order(uid,branch,items,total,phone,comment,pickup_at=''):
+class CashbackError(ValueError):
+ pass
+
+def find_order_request(uid,request_id):
+ if not request_id:return None
  with conn() as c:
-  cur=c.execute('INSERT INTO orders(user_id,branch,items,total,phone,comment,created_at,pickup_at) VALUES(?,?,?,?,?,?,?,?)',(uid,branch,json.dumps(items,ensure_ascii=False),total,phone,comment,int(time.time()),pickup_at))
-  return cur.lastrowid
+  r=c.execute('SELECT * FROM orders WHERE user_id=? AND request_id=?',(uid,request_id)).fetchone()
+  return dict(r) if r else None
+
+def create_order(uid,branch,items,total,phone,comment,pickup_at='',cashback_used=0,request_id=None):
+ """Reserve points and create the order in one locked transaction."""
+ if type(cashback_used) is not int or cashback_used<0 or cashback_used>total:
+  raise CashbackError('Некорректная сумма списания')
+ with conn() as c:
+  c.execute('BEGIN IMMEDIATE')
+  if request_id:
+   old=c.execute('SELECT * FROM orders WHERE user_id=? AND request_id=?',(uid,request_id)).fetchone()
+   if old:return dict(old),False
+  if cashback_used:
+   changed=c.execute('UPDATE users SET cashback=cashback-? WHERE id=? AND cashback>=?',(cashback_used,uid,cashback_used))
+   if changed.rowcount!=1:raise CashbackError('Недостаточно бонусов')
+  now=int(time.time())
+  cur=c.execute('INSERT INTO orders(user_id,branch,items,total,phone,comment,created_at,pickup_at,cashback_used,request_id) VALUES(?,?,?,?,?,?,?,?,?,?)',(uid,branch,json.dumps(items,ensure_ascii=False),total,phone,comment,now,pickup_at,cashback_used,request_id))
+  oid=cur.lastrowid
+  if cashback_used:
+   c.execute('INSERT INTO loyalty_events(user_id,amount,kind,note,created_at,order_id) VALUES(?,?,?,?,?,?)',(uid,-cashback_used,'spend','',now,oid))
+  return dict(c.execute('SELECT * FROM orders WHERE id=?',(oid,)).fetchone()),True
 
 def get_order(oid):
  with conn() as c:
   r=c.execute('SELECT * FROM orders WHERE id=?',(oid,)).fetchone()
   return dict(r) if r else None
 
-def set_status(oid,status):
+def set_status(oid,status,expected_status=None):
  allowed={'new':{'accepted','cancelled'},'accepted':{'preparing','ready','cancelled'},'preparing':{'ready','cancelled'},'ready':{'completed','cancelled'},'completed':set(),'cancelled':set()}
  with conn() as c:
   c.execute('BEGIN IMMEDIATE')
   r=c.execute('SELECT * FROM orders WHERE id=?',(oid,)).fetchone()
   if not r:raise ValueError('Заказ не найден')
+  if expected_status is not None and r['status']!=expected_status:raise ValueError('Недопустимый переход статуса')
   if status not in allowed[r['status']]:raise ValueError('Недопустимый переход статуса')
   c.execute('UPDATE orders SET status=? WHERE id=?',(status,oid))
   bonus=0
   if status=='completed' and not r['cashback_awarded']:
-   bonus=r['total']*5//100
+   bonus=(r['total']-r['cashback_used'])*5//100
    c.execute('UPDATE users SET cashback=cashback+? WHERE id=?',(bonus,r['user_id']))
-   c.execute('INSERT INTO ledger(user_id,order_id,amount,created_at) VALUES(?,?,?,?)',(r['user_id'],oid,bonus,int(time.time())))
+   if bonus:c.execute('INSERT INTO ledger(user_id,order_id,amount,created_at) VALUES(?,?,?,?)',(r['user_id'],oid,bonus,int(time.time())))
    c.execute('UPDATE orders SET cashback_awarded=1 WHERE id=?',(oid,))
+  if status=='cancelled' and r['cashback_used']:
+   refund=r['cashback_used']
+   c.execute('UPDATE users SET cashback=cashback+? WHERE id=?',(refund,r['user_id']))
+   c.execute('INSERT INTO loyalty_events(user_id,amount,kind,note,created_at,order_id) VALUES(?,?,?,?,?,?)',(r['user_id'],refund,'refund','',int(time.time()),oid))
   return r['user_id'],bonus
 
 
@@ -117,7 +151,7 @@ def cake_request(uid,branch,phone,weight,filling,design,inscription,pickup_at,re
 
 def cashback_history(uid):
  with conn() as c:
-  return [dict(r) for r in c.execute('SELECT order_id,amount,created_at FROM ledger WHERE user_id=? ORDER BY id DESC LIMIT 50',(uid,))]
+  return [dict(r) for r in c.execute("SELECT order_id,amount,created_at,kind FROM (SELECT order_id,amount,created_at,'earn' AS kind,id AS entry_id FROM ledger WHERE user_id=? UNION ALL SELECT order_id,amount,created_at,CASE WHEN kind IN ('spend','refund') THEN kind ELSE 'adjustment' END,id AS entry_id FROM loyalty_events WHERE user_id=?) ORDER BY created_at DESC,entry_id DESC LIMIT 50",(uid,uid))]
 
 
 def catalog():
@@ -130,5 +164,6 @@ def promos():
 
 def loyalty(uid):
  with conn() as c:return [dict(r) for r in c.execute('SELECT * FROM loyalty_events WHERE user_id=? ORDER BY id DESC LIMIT 50',(uid,))]
+
 
 

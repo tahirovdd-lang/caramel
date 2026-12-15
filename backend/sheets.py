@@ -23,12 +23,16 @@ def _worksheet(book, title, headers):
         ws = book.worksheet(title)
     except gspread.WorksheetNotFound:
         ws = book.add_worksheet(title=title, rows=1000, cols=len(headers))
+    if ws.col_count < len(headers):
+        ws.add_cols(len(headers)-ws.col_count)
     ws.update(range_name='A1', values=[headers], value_input_option='RAW')
     return ws
 
 def _replace(book, title, headers, rows):
     ws = _worksheet(book, title, headers)
     ws.clear()
+    if ws.col_count < len(headers):
+        ws.add_cols(len(headers)-ws.col_count)
     ws.update(range_name='A1', values=[headers] + rows, value_input_option='RAW')
 
 def sync_all():
@@ -45,7 +49,8 @@ def sync_all():
     with db.conn() as c:
         users = [dict(r) for r in c.execute('SELECT * FROM users ORDER BY created_at DESC, id DESC')]
         orders = [dict(r) for r in c.execute('SELECT * FROM orders ORDER BY id DESC')]
-        ledger = [dict(r) for r in c.execute('SELECT * FROM ledger ORDER BY id DESC')]
+        ledger = [dict(r) for r in c.execute("SELECT 'earn-'||id AS entry_id,user_id,order_id,amount,created_at,'earn' AS kind FROM ledger UNION ALL SELECT 'event-'||id,user_id,order_id,amount,created_at,CASE WHEN kind IN ('spend','refund') THEN kind ELSE 'adjustment' END FROM loyalty_events ORDER BY created_at DESC")] 
+    awards = {r['order_id']: r['amount'] for r in ledger if r['kind']=='earn'}
     by_user = {u['id']: u for u in users}
     client_rows = [[str(u['id']), _safe(u['name']), _safe(u['username']),
                     _safe(u['phone']), u['lang'], u['cashback'], _date(u['created_at'])]
@@ -59,14 +64,14 @@ def sync_all():
                            _safe(u.get('username')), _safe(o['phone']),
                            db.BRANCHES.get(o['branch'], o['branch']), _safe(products),
                            o['total'], o['status'], _safe(o['comment']),
-                           _date(o['created_at']), 5 * o['total'] // 100 if o['cashback_awarded'] else 0])
-    cashback_rows = [[r['id'], str(r['user_id']), _safe(by_user.get(r['user_id'], {}).get('name')),
-                      r['order_id'], r['amount'], _date(r['created_at'])]
+                           _date(o['created_at']), awards.get(o['id'],0), o['cashback_used'], o['total']-o['cashback_used']])
+    cashback_rows = [[r['entry_id'], str(r['user_id']), _safe(by_user.get(r['user_id'], {}).get('name')),
+                      r['order_id'] or '', r['amount'], _date(r['created_at']), r['kind']]
                      for r in ledger]
     # Each run rebuilds reports from SQLite, so retries do not create duplicate orders or bonuses.
     _replace(book, 'Clients', ['Telegram ID', 'Name', 'Username', 'Phone', 'Language', 'Cashback UZS', 'Registered UTC'], client_rows)
-    _replace(book, 'Orders', ['Order ID', 'Telegram ID', 'Name', 'Username', 'Phone', 'Branch', 'Items', 'Total UZS', 'Status', 'Comment', 'Created UTC', 'Cashback awarded UZS'], order_rows)
-    _replace(book, 'Cashback', ['Entry ID', 'Telegram ID', 'Name', 'Order ID', 'Amount UZS', 'Created UTC'], cashback_rows)
+    _replace(book, 'Orders', ['Order ID', 'Telegram ID', 'Name', 'Username', 'Phone', 'Branch', 'Items', 'Total UZS', 'Status', 'Comment', 'Created UTC', 'Cashback awarded UZS', 'Cashback used UZS', 'Payable UZS'], order_rows)
+    _replace(book, 'Cashback', ['Entry ID', 'Telegram ID', 'Name', 'Order ID', 'Amount UZS', 'Created UTC', 'Type'], cashback_rows)
     return True
 
 async def mirror(user=None):
@@ -83,3 +88,4 @@ async def periodic_sync(interval=900):
     while True:
         await asyncio.sleep(interval)
         await mirror()
+
